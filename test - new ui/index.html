@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nestify — Construction & Site Ledger</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Confetti script for celebration feedback on saves & imports -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Plus Jakarta Sans', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+              800: '#92400e',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    
+    /* Interactive input styling with glowing focus */
+    .i {
+      width: 100%;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      padding: 0.65rem 0.9rem;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-size: 0.925rem;
+      outline: none;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .i:focus {
+      border-color: #d97706;
+      box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.15);
+      transform: translateY(-1px);
+    }
+    
+    /* Bouncy micro-tactile button */
+    .b {
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      color: #ffffff;
+      border-radius: 0.75rem;
+      padding: 0.7rem 1.25rem;
+      font-weight: 600;
+      font-size: 0.925rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
+      box-shadow: 0 4px 14px -2px rgba(217, 119, 6, 0.35);
+    }
+    .b:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px -3px rgba(217, 119, 6, 0.45);
+    }
+    .b:active {
+      transform: scale(0.97);
+    }
+
+    /* Keyframe Animations */
+    @keyframes cardFadeIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes modalPop {
+      0% { opacity: 0; transform: scale(0.92) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes toastSlide {
+      from { opacity: 0; transform: translate(-50%, 20px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    
+    .anim-card {
+      animation: cardFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .anim-modal {
+      animation: modalPop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .anim-toast {
+      animation: toastSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* ================= NESTIFY "SWAYLINE" LANDING HERO (no external images) ================= */
+    #hero{position:fixed;inset:0;z-index:40;overflow:hidden;background:#0F172A;font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+    .hl{position:absolute;inset:0;display:flex;flex-direction:column;color:var(--fg);background-color:var(--bg);overflow:hidden;isolation:isolate}
+    .hl>*{position:relative;z-index:1}
+    .hl::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+    .hl.p{z-index:1;background-color:#E6E2D6;--bg:#E6E2D6;--fg:#18181B;--ac:#B45309;--pb:rgba(24,24,27,.22);--ln:rgba(24,24,27,.06);--ln2:rgba(24,24,27,.11);
+      background-image:radial-gradient(120% 80% at 18% 8%,rgba(255,255,255,.6),transparent 60%),radial-gradient(90% 70% at 92% 100%,rgba(176,130,70,.2),transparent 60%),
+        linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px),linear-gradient(var(--ln2) 1px,transparent 1px),linear-gradient(90deg,var(--ln2) 1px,transparent 1px);
+      background-size:auto,auto,56px 56px,56px 56px,280px 280px,280px 280px}
+    .hl.p::before{mix-blend-mode:multiply;opacity:.4}
+    .hl.s{z-index:2;background-color:#0F172A;--bg:#0F172A;--fg:#F8FAFC;--ac:#F59E0B;--pb:rgba(248,250,252,.24);--ln:rgba(148,163,184,.09);--ln2:rgba(148,163,184,.18);
+      background-image:radial-gradient(110% 80% at 82% 0,rgba(59,130,246,.2),transparent 60%),radial-gradient(90% 70% at 8% 100%,rgba(245,158,11,.11),transparent 60%),
+        linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px),linear-gradient(var(--ln2) 1px,transparent 1px),linear-gradient(90deg,var(--ln2) 1px,transparent 1px);
+      background-size:auto,auto,56px 56px,56px 56px,280px 280px,280px 280px}
+    .hl.s::before{filter:invert(1);opacity:.09}
+    .hb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 12px;padding:max(16px,env(safe-area-inset-top)) clamp(16px,3vw,40px) 0}
+    .hw{display:flex;align-items:center;gap:9px;font:700 20px/1 'Space Grotesk',sans-serif;letter-spacing:.06em;color:#fff}
+    .hw svg{color:inherit}
+    .hp{display:flex;align-items:center;justify-content:center;gap:6px;order:3;width:100%;margin-top:2px}
+    .hd{font-style:normal;opacity:.35;font-size:12px;color:#fff}
+    .hpill{font:600 11px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:.7em 1.1em;border-radius:999px;border:1px solid rgba(255,255,255,.4);color:#fff;background:transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+    .hpill:hover{border-color:#fff}
+    .hpill.on{background:#fff;color:#000;border-color:#fff}
+    .hsign,.hcta{background:#F59E0B;color:#0F172A;font-family:Inter,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;border:0;transition:transform .15s,box-shadow .2s,background .2s}
+    .hsign{font-size:13px;padding:.8em 1.35em;border-radius:10px;box-shadow:0 6px 18px rgba(245,158,11,.25)}
+    .hcta{font-size:15px;padding:1.05em 2em;border-radius:12px;box-shadow:0 10px 28px rgba(245,158,11,.3)}
+    .hsign:hover,.hcta:hover{background:#FBBF24;transform:translateY(-2px);box-shadow:0 12px 32px rgba(245,158,11,.45)}
+    .hsign:focus-visible,.hcta:focus-visible,.hpill:focus-visible{outline:2px solid #F59E0B;outline-offset:3px}
+    .hst{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 5vw}
+    .heb{font:600 13px/1 Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--ac)}
+    .hh{margin:.4em 0 .55em;font:700 var(--hs,64px)/1 'Space Grotesk',sans-serif;letter-spacing:-.03em;white-space:nowrap;transition:opacity .22s}
+    .hh.fd{opacity:0}
+    .hhint{margin-top:14px;font:500 12px/1.4 Inter,sans-serif;opacity:.7;color:#fff}
+    .hf{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;padding:14px 16px max(14px,env(safe-area-inset-bottom));color:#fff;border-top:1px solid rgba(255,255,255,.35);
+      font:600 clamp(9px,1.05vw,12px)/1.2 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+    .hf i{font-style:normal;opacity:.5}
+    /* nav, CTA and footer exist ONCE, above both layers (z-index 10). huiA = text/outline bits, blended with 'difference' so they read dark on the light side and light on the dark side; huiB = the amber buttons, drawn normally. The cord and bob stay above both (z 11/12). */
+    #huiA,#huiB{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;pointer-events:none}
+    #huiA{mix-blend-mode:difference}
+    #huiA .hpill,#huiB .hsign,#huiB .hcta{pointer-events:auto}
+    .gh{visibility:hidden}   /* invisible placeholders keep all four layouts pixel-identical */
+    #hsv{position:absolute;inset:0;width:100%;height:100%;z-index:11;pointer-events:none}
+    #hbob{position:absolute;left:0;top:0;z-index:12;width:112px;height:170px;margin:-85px 0 0 -56px;border-radius:50% / 42%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;outline:none}
+    #hbob.dg{cursor:grabbing}
+    #hbob:focus-visible{box-shadow:0 0 0 3px #F59E0B}
+    @media (max-aspect-ratio:1/1){.hp{order:3;width:100%;justify-content:center}}
+    @media (prefers-reduced-motion:reduce){.hh,.hsign,.hcta{transition:none}}
+    /* sign-in / create-account overlay: glassmorphic slate with amber focus rings */
+    .auth-ov{background:rgba(15,23,42,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .25s ease}
+    .auth-ov.on{opacity:1}
+    #auth form{background:rgba(15,23,42,.94)!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:0 24px 70px rgba(0,0,0,.55)!important}
+    #auth h1{color:#F8FAFC!important;font-family:'Space Grotesk',sans-serif;letter-spacing:-.01em}
+    #auth .text-center p,#auth label{color:#94a3b8!important}
+    #auth .i{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.14)!important;color:#F8FAFC!important}
+    #auth .i::placeholder{color:#64748b}
+    #auth .i:focus{border-color:#F59E0B!important;box-shadow:0 0 0 3px rgba(245,158,11,.35)!important}
+    #auth .b{background:#F59E0B!important;color:#0F172A!important;font-weight:700}
+    #auth .b:hover{background:#FBBF24!important}
+    #auth #swap{color:#FBBF24!important}
+    #aerr{color:#fda4af!important}
+    #atabs button{padding:.55rem .5rem;border-radius:.6rem;color:#94a3b8;transition:background .2s,color .2s}
+    #atabs button.on{background:#F59E0B;color:#0F172A}
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col font-sans selection:bg-amber-100 selection:text-amber-900">
+
+  <!-- LANDING HERO "Swayline" (shown before login) -->
+  <section id="hero" class="hidden" aria-label="Nestify, construction ledger and site command">
+    <div id="hl1" class="hl p"></div>
+    <div id="hl2" class="hl s"></div>
+    <div id="huiA"></div>
+    <div id="huiB"></div>
+    <svg id="hsv" aria-hidden="true">
+      <defs>
+        <linearGradient id="gBr" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#5c3d0a"/><stop offset=".2" stop-color="#c99a3b"/><stop offset=".42" stop-color="#f7de8f"/><stop offset=".6" stop-color="#d3a23f"/><stop offset=".88" stop-color="#835813"/><stop offset="1" stop-color="#4f3408"/></linearGradient>
+        <linearGradient id="gSt" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#4b5563"/><stop offset=".3" stop-color="#f3f4f6"/><stop offset=".55" stop-color="#9ca3af"/><stop offset="1" stop-color="#374151"/></linearGradient>
+        <linearGradient id="gPl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e5e7eb"/><stop offset="1" stop-color="#6b7280"/></linearGradient>
+        <filter id="gSh" x="-60%" y="-20%" width="220%" height="150%"><feDropShadow dx="6" dy="10" stdDeviation="6" flood-color="#000" flood-opacity=".38"/></filter>
+      </defs>
+      <line id="hguide" stroke="#F59E0B" stroke-opacity=".3" stroke-width="1.5" stroke-dasharray="3 7"/>
+      <g filter="url(#gSh)" stroke-linecap="round">
+        <line id="hc0" stroke="#2a2113" stroke-opacity=".55" stroke-width="6.5"/>
+        <line id="hc1" stroke="#e8dcc0" stroke-width="4.6"/>
+        <line id="hc2" stroke="#8f7a4e" stroke-width="4.6" stroke-dasharray="2.2 2.8" stroke-opacity=".85"/>
+      </g>
+      <g id="hpl"><rect x="-38" y="-44" width="76" height="56" rx="9" fill="url(#gPl)" stroke="#4b5563" stroke-width="1.2"/>
+        <circle cx="-21" cy="-9" r="5" fill="#cbd5e1" stroke="#4b5563"/><circle cx="21" cy="-9" r="5" fill="#cbd5e1" stroke="#4b5563"/>
+        <path d="M-25 -9h8M17 -9h8" stroke="#4b5563" stroke-width="1.4"/></g>
+      <g id="hsh"><rect x="-11" y="22" width="22" height="7" rx="2" fill="url(#gSt)" stroke="#374151" stroke-width=".7"/>
+        <path d="M-9 28v12a9 9 0 0 0 18 0V28" fill="none" stroke="url(#gSt)" stroke-width="5" stroke-linecap="round"/></g>
+      <g id="hbg"><g filter="url(#gSh)">
+        <circle cx="0" cy="2" r="7" fill="none" stroke="url(#gSt)" stroke-width="3.4"/>
+        <rect x="-15" y="7" width="30" height="20" rx="5" fill="url(#gSt)" stroke="#374151" stroke-width=".8"/>
+        <path d="M-15 14h30M-15 20h30" stroke="#374151" stroke-opacity=".5"/>
+        <path d="M-22 27H22L26 42C27 70 16 112 0 150C-16 112-27 70-26 42Z" fill="url(#gBr)" stroke="#5a3d0c" stroke-width=".8"/>
+        <path d="M-26 42h52M-25 54h50" stroke="#4f3408" stroke-opacity=".55"/>
+        <path d="M-4 30C-12 60-9 100-3 136" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+        <path d="M-7 132H7L0 160Z" fill="url(#gSt)" stroke="#374151" stroke-width=".6"/>
+      </g></g>
+    </svg>
+    <div id="hbob" role="button" tabindex="0" aria-label="Plumb bob. Drag or throw it to swing the wipe line. Press Enter to open sign in."></div>
+  </section>
+
+  <!-- AUTH SCREEN (opens as an overlay over the hero) -->
+  <div id="auth" class="auth-ov fixed inset-0 z-[60] hidden flex items-center justify-center overflow-y-auto p-4" role="dialog" aria-modal="true" aria-label="Sign in to Nestify">
+  <div class="relative my-auto w-full max-w-md">
+    <button type="button" id="aclose" class="absolute right-1 top-0 z-10 grid h-9 w-9 place-items-center rounded-full text-lg text-slate-300 transition hover:bg-white/10 hover:text-white" aria-label="Close">✕</button>
+    <div class="text-center mb-6 anim-card">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-600 to-amber-500 text-white shadow-xl shadow-amber-600/30 mb-3 hover:rotate-6 transition-transform duration-300">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+      </div>
+      <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Nestify</h1>
+      <p class="text-sm text-slate-500 mt-1">Smart site ledger for home construction & budgets.</p>
+    </div>
+
+    <div id="atabs" class="mb-3 grid grid-cols-2 rounded-xl border border-white/10 bg-white/5 p-1 text-xs font-bold uppercase tracking-wider"><button type="button" data-r="0">Sign In</button><button type="button" data-r="1">Create Account</button></div>
+    <form id="af" class="bg-white border border-slate-200/90 rounded-2xl shadow-xl shadow-slate-200/50 p-6 space-y-4 anim-card">
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Email Address</label>
+        <input class="i" name="email" type="email" placeholder="name@example.com" required>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Password</label>
+        <input class="i" name="password" type="password" placeholder="•••••••• (min 6 chars)" required>
+      </div>
+      <div class="reg space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Your Nickname</label>
+          <input class="i" name="nickname" placeholder="e.g. Ramesh / Site Engineer">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Project Name</label>
+          <input class="i" name="project_name" placeholder="e.g. Green Villa (leave blank if invited)">
+        </div>
+      </div>
+      <p id="aerr" class="text-rose-600 text-xs font-medium min-h-[1rem]"></p>
+      <button class="b w-full" id="abtn">Log in</button>
+      <button type="button" id="swap" class="text-sm font-semibold text-amber-700 hover:text-amber-800 w-full pt-1 transition">New here? Create account</button>
+    </form>
+  </div></div>
+
+  <!-- MAIN APP CONTAINER -->
+  <div id="app" class="w-full max-w-3xl mx-auto p-4 sm:p-6 hidden flex-1 flex flex-col">
+    <!-- Top Header -->
+    <header class="flex justify-between items-center bg-white border border-slate-200/90 px-4 py-3 rounded-2xl shadow-sm mb-4 transition-all duration-300">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-600 to-amber-500 text-white flex items-center justify-center font-bold shadow-md shadow-amber-600/20 hover:scale-105 transition-transform">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[10px] font-bold tracking-widest uppercase text-amber-700">Project</span>
+            <span class="text-slate-300">·</span>
+            <button id="nick" class="text-xs font-medium text-slate-500 hover:text-amber-700 transition flex items-center gap-1" title="Click to rename your nickname in this project"></button>
+          </div>
+          <div class="relative">
+            <select id="psw" class="font-bold text-base sm:text-lg text-slate-900 bg-transparent pr-6 cursor-pointer outline-none max-w-[55vw] truncate appearance-none" aria-label="Switch project"></select>
+            <span class="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 text-xs transition-transform group-hover:translate-y-0">▼</span>
+          </div>
+        </div>
+      </div>
+      <button id="out" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl text-slate-600 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 transition-all hover:scale-105 active:scale-95">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+        <span>Exit</span>
+      </button>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-slate-200/70 p-1.5 rounded-2xl mb-4 shadow-inner">
+      <div id="tabs" class="flex gap-1 overflow-x-auto no-scrollbar scroll-smooth"></div>
+    </nav>
+
+    <!-- Active View Area -->
+    <main id="view" class="space-y-4"></main>
+  </div>
+
+<script>
+/* "Swayline": a plumb bob pendulum whose cord is the wipe line between the Problem layer (left) and the Solution layer (right). */
+(function(){
+  const TXT={p:['Lost paper bills?','Unclear labor dues?','Budget surprises?'],s:['Every rupee logged.','Attendance synced.','Live site totals.']},
+    PILLS=['Expenses','Labor','Materials'],FOOT=['Daily expenses','Labor attendance','Material stock','Cloud backed'],
+    ICON='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.2V20h13V10.2"/><path d="M9.5 20v-5.5h5V20" fill="currentColor" stroke="none" opacity=".35"/><path d="M2 20h20" stroke-width="2.4"/></svg>';
+  const g=id=>document.getElementById(id),root=g('hero'),lp=g('hl1'),ls=g('hl2'),bob=g('hbob');
+  /* T(role): p/s = split layers (eyebrow + headline only), a = blended text chrome, b = amber buttons. Everything else is a hidden placeholder so all four stack identically. */
+  const T=r=>{const lay=r=='p'||r=='s',A=r=='a',B=r=='b',v=(ok,c)=>ok?c:c+' gh',tag=r=='p'?'h1':'div';
+    return `<header class="hb"><div class="${v(A,'hw')}">${ICON}<span>NESTIFY</span></div>
+    <nav class="${v(A,'hp')}" aria-label="Topics">${PILLS.map((p,i)=>(i?'<i class="hd">•</i>':'')+`<button type="button" class="hpill" data-pill="${i}">${p}</button>`).join('')}</nav>
+    <button type="button" class="${v(B,'hsign')}" data-auth>Sign in</button></header>
+    <main class="hst"><p class="${v(lay,'heb')}">${r=='s'?'Nestify ledger':'Site chaos'}</p><${tag} class="${v(lay,'hh')}">${TXT[r=='s'?'s':'p'][0]}</${tag}>
+    <button type="button" class="${v(B,'hcta')}" data-auth>Enter site ledger →</button><p class="${v(A,'hhint')}">Drag the plumb bob or click to open your project</p></main>
+    <footer class="${v(A,'hf')}">${FOOT.map((f,i)=>(i?'<i>•</i>':'')+`<span>${f}</span>`).join('')}</footer>`};
+  lp.innerHTML=T('p');ls.innerHTML=T('s');g('huiA').innerHTML=T('a');g('huiB').innerHTML=T('b');
+  ls.setAttribute('aria-hidden','true');   /* the top layer is a visual twin */
+  const heads=[...root.querySelectorAll('#hl1 .hh,#hl2 .hh')],pills=[...root.querySelectorAll('.hpill')];
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),tNow=()=>performance.now()/1000;
+
+  /* ----- headline pairs ----- */
+  let idx=0,skip=false;
+  const paint=()=>pills.forEach(p=>p.classList.toggle('on',+p.dataset.pill==idx));
+  function setIdx(i,manual){
+    if(manual&&i==idx)return;idx=i;if(manual)skip=true;paint();
+    heads.forEach(h=>h.classList.add('fd'));
+    setTimeout(()=>{heads[0].textContent=TXT.p[idx];heads[1].textContent=TXT.s[idx];heads.forEach(h=>h.classList.remove('fd'))},230)}
+  root.addEventListener('click',e=>{const p=e.target.closest('[data-pill]');if(p)setIdx(+p.dataset.pill,true)});
+  paint();
+
+  /* ----- geometry ----- */
+  const Y0=-20,TIP=160,CEN=82;   /* pivot sits at (50vw, -20px) */
+  let W=innerWidth,H=innerHeight,S=1,L=600;
+  const cord=['hc0','hc1','hc2'].map(g),guide=g('hguide'),bg=g('hbg'),sh=g('hsh'),pl=g('hpl');
+  function fitHead(){   /* one font size for every headline so both layers stay perfectly aligned */
+    const c=document.createElement('canvas').getContext('2d');c.font='700 100px "Space Grotesk"';
+    const em=Math.max(...[...TXT.p,...TXT.s].map(t=>c.measureText(t).width-0.03*100*t.length))/100;
+    root.style.setProperty('--hs',Math.max(26,Math.min(W*.9/em,H*.17,150))+'px')}
+  function size(){
+    W=innerWidth;H=innerHeight;S=clamp(H/900,.7,1.1);L=.86*H-Y0-TIP*S;
+    pl.setAttribute('transform','translate('+W/2+',0)');
+    bob.style.width=112*S+'px';bob.style.height=170*S+'px';bob.style.margin=(-85*S)+'px 0 0 '+(-56*S)+'px';fitHead()}
+  function render(a){
+    const sn=Math.sin(a),cs=Math.cos(a),tn=Math.tan(a),x0=W/2,x1=x0+L*sn,y1=Y0+L*cs,deg=-a*180/Math.PI;
+    cord.forEach(l=>{l.setAttribute('x1',x0);l.setAttribute('y1',Y0);l.setAttribute('x2',x1);l.setAttribute('y2',y1)});
+    guide.setAttribute('x1',x1+TIP*S*sn);guide.setAttribute('y1',y1+TIP*S*cs);guide.setAttribute('x2',x0+(H-Y0)*tn);guide.setAttribute('y2',H);
+    bg.setAttribute('transform','translate('+x1+' '+y1+') rotate('+deg+') scale('+S+')');
+    sh.setAttribute('transform','translate('+x0+' '+Y0+') rotate('+deg+')');
+    bob.style.transform='translate('+(x1+CEN*S*sn)+'px,'+(y1+CEN*S*cs)+'px) rotate('+deg+'deg)';
+    /* exact line through pivot and bob, clipped to the bottom edge: the top (solution) layer shows right of the string */
+    ls.style.clipPath='polygon('+(x0-Y0*tn)+'px 0px,'+W+'px 0px,'+W+'px '+H+'px,'+(x0+(H-Y0)*tn)+'px '+H+'px)'}
+
+  /* ----- pendulum: idle harmonic sweep + draggable physics that damps back into it ----- */
+  const A=.95,OM=2*Math.PI/7,PH0=.75*Math.PI,K=4,C=.9;   /* K = g/L, C = damping */
+  let tStart=tNow(),th=0,thp=0,omp=0,b=1,drag=false,vel=0,prevTh=0,lastCyc=0,last=tNow();
+  const idle=t=>reduce?.22:A*Math.sin(OM*(t-tStart)+PH0),cycOf=t=>Math.floor((OM*(t-tStart)+PH0-Math.PI/2)/(2*Math.PI));
+  function tick(){
+    const now=tNow(),dt=clamp(now-last,.001,.05);last=now;
+    if(!root.classList.contains('hidden')){
+      if(drag){vel=.7*vel+.3*(th-prevTh)/dt;prevTh=th}
+      else if(b<1){omp+=(-K*Math.sin(thp)-C*omp)*dt;thp+=omp*dt;if(Math.abs(thp)>1.2){thp=Math.sign(thp)*1.2;omp*=-.5}b=Math.min(1,b+dt/2.4);const e=b*b*(3-2*b);th=(1-e)*thp+e*idle(now)}
+      else th=idle(now);
+      if(!reduce){const c=cycOf(now);if(c!==lastCyc){lastCyc=c;if(skip)skip=false;else if(!document.hidden)setIdx((idx+1)%3)}}   /* headlines advance at the right-hand extreme */
+      render(th)}
+    requestAnimationFrame(tick)}
+  const release=open=>{drag=false;bob.classList.remove('dg');thp=th;omp=clamp(vel,-9,9);b=0;vel=0;if(open&&window.openAuth)openAuth(false)};
+  let sx=0,sy=0,st=0,moved=false;
+  bob.addEventListener('pointerdown',e=>{e.preventDefault();bob.setPointerCapture(e.pointerId);drag=true;bob.classList.add('dg');sx=e.clientX;sy=e.clientY;st=performance.now();moved=false;vel=0;prevTh=th});
+  bob.addEventListener('pointermove',e=>{if(!drag)return;th=clamp(Math.atan2(e.clientX-W/2,e.clientY-Y0),-1.2,1.2);if(Math.hypot(e.clientX-sx,e.clientY-sy)>6)moved=true});
+  bob.addEventListener('pointerup',()=>{if(drag)release(!moved&&performance.now()-st<400)});
+  bob.addEventListener('pointercancel',()=>{if(drag)release(false)});
+  bob.addEventListener('keydown',e=>{
+    if(e.key=='ArrowLeft'||e.key=='ArrowRight'){e.preventDefault();thp=th;omp=(e.key=='ArrowLeft'?-1:1)*3.2;b=0}
+    else if(e.key=='Enter'||e.key==' '){e.preventDefault();if(window.openAuth)openAuth(false)}});
+
+  window.heroShow=function(){root.classList.remove('hidden');size();tStart=tNow();lastCyc=cycOf(tStart);th=idle(tStart);b=1;drag=false;render(th)};
+  window.heroHide=function(){root.classList.add('hidden')};
+  addEventListener('resize',()=>{if(!root.classList.contains('hidden')){size();render(th)}});
+  if(document.fonts&&document.fonts.load)document.fonts.load('700 100px "Space Grotesk"').then(()=>{if(!root.classList.contains('hidden'))fitHead()});
+  requestAnimationFrame(tick);
+})();
+</script>
+
+<script>
+let tok=localStorage.tok||'',pid=localStorage.pid||'',user=null,tab='expenses',reg=false;
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10),inr=n=>'₹'+Number(n).toLocaleString('en-IN');
+
+function triggerConfetti(){
+  if(typeof confetti==='function'){
+    confetti({
+      particleCount: 45,
+      spread: 60,
+      origin: { y: 0.8 },
+      colors: ['#d97706', '#f59e0b', '#10b981', '#3b82f6']
+    });
+  }
+}
+
+async function api(p,o={}){
+  const h=tok?{Authorization:'Bearer '+tok}:{};if(pid)h['X-Project-Id']=pid;
+  if(o.json){h['Content-Type']='application/json';o.body=JSON.stringify(o.json)}
+  const r=await fetch('/api'+p,{method:o.method,body:o.body,headers:h});
+  if(!r.ok){let e='Something went wrong';try{e=(await r.json()).detail}catch{}
+    if(r.status==401&&tok){logout()} throw new Error(typeof e==='string'?e:'Please check the fields')}
+  return r.json()}
+async function openFile(p){const r=await fetch('/api'+p,{headers:{Authorization:'Bearer '+tok,'X-Project-Id':pid}});
+  if(!r.ok)return alert('Could not open file');window.open(URL.createObjectURL(await r.blob()))}
+function logout(){localStorage.removeItem('tok');tok='';start()}
+
+function authForm(){document.querySelectorAll('.reg').forEach(e=>e.style.display=reg?'':'none');
+  $('#abtn').textContent=reg?'Create account':'Log in';$('#swap').textContent=reg?'Have an account? Log in':'New here? Create account';
+  document.querySelectorAll('#atabs button').forEach(b=>b.classList.toggle('on',(b.dataset.r=='1')==reg));$('#aerr').textContent=''}
+function openAuth(r){if(r!=null)reg=r;authForm();const a=$('#auth');a.classList.remove('hidden');
+  requestAnimationFrame(()=>a.classList.add('on'));setTimeout(()=>a.querySelector('input[name=email]').focus(),260)}
+function closeAuth(now){const a=$('#auth');a.classList.remove('on');
+  if(now)a.classList.add('hidden');else setTimeout(()=>{if(!a.classList.contains('on'))a.classList.add('hidden')},260)}
+function showAuth(){$('#app').classList.add('hidden');closeAuth(true);heroShow();authForm()}
+$('#swap').onclick=()=>{reg=!reg;authForm()};
+document.querySelectorAll('#atabs button').forEach(b=>b.onclick=()=>{reg=b.dataset.r=='1';authForm()});
+document.querySelectorAll('[data-auth]').forEach(b=>b.onclick=()=>openAuth(false));
+$('#aclose').onclick=()=>closeAuth();
+$('#auth').onclick=e=>{if(e.target==$('#auth'))closeAuth()};
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#auth').classList.contains('hidden'))closeAuth()});
+$('#af').onsubmit=async e=>{e.preventDefault();$('#aerr').textContent='';
+  const d=Object.fromEntries(new FormData(e.target));
+  try{const r=await api(reg?'/register':'/login',{method:'POST',json:d});tok=r.token;localStorage.tok=tok;triggerConfetti();start()}
+  catch(x){$('#aerr').textContent=x.message}};
+$('#out').onclick=logout;
+$('#nick').onclick=async()=>{const n=prompt('Your nickname in this project',user.nickname);if(n&&n.trim()){await api('/me',{method:'PATCH',json:{nickname:n}});start()}};
+
+async function start(){
+  if(!tok)return showAuth();
+  let ps;
+  try{ps=await api('/projects');if(!ps.length)throw 0;
+    if(!ps.some(p=>p.id==pid)){pid=String(ps[0].id);localStorage.pid=pid}
+    user=await api('/me')}catch{return showAuth()}
+  if(tab=='team'&&user.role!='admin')tab='expenses';
+  closeAuth(true);heroHide();$('#app').classList.remove('hidden');
+  $('#psw').innerHTML=ps.map(p=>`<option value="${p.id}" ${p.id==pid?'selected':''}>${esc(p.name)}</option>`).join('')+'<option value="new">＋ New project…</option>';
+  $('#psw').onchange=async e=>{const v=e.target.value;
+    if(v=='new'){const n=prompt('New project name');
+      if(n&&n.trim()){try{const p=await api('/projects',{method:'POST',json:{name:n}});pid=String(p.id);localStorage.pid=pid;triggerConfetti()}catch(x){alert(x.message)}}
+      return start()}
+    pid=v;localStorage.pid=pid;waRows=[];start()};
+  $('#nick').textContent=user.nickname+' ✎';
+  
+  const tabs=[
+    ['expenses','Expenses','<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'],
+    ['history','History','<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>'],
+    ['labor','Labor','<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>'],
+    ['stock','Stock','<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>'],
+    ['docs','Documents','<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>']
+  ];
+  if(user.role=='admin')tabs.push(['team','Team','<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>']);
+  
+  $('#tabs').innerHTML=tabs.map(([k,l,ic])=>`<button data-t="${k}" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-200 ${k==tab?'bg-white text-slate-900 shadow-sm font-bold scale-[1.02]':'text-slate-600 hover:text-slate-900 hover:bg-slate-300/40'}">${ic}<span>${l}</span></button>`).join('');
+  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;start()});
+  render()}
+
+const card=h=>`<div class="anim-card bg-white border border-slate-200/90 rounded-2xl shadow-sm p-4 sm:p-5 mb-4 transition-all duration-200 hover:shadow-md hover:border-slate-300">${h}</div>`;
+const field=(n,ph,t='text',x='')=>`<input class="i" name="${n}" type="${t}" placeholder="${ph}" ${x}>`;
+function wire(id,fn){$(id).onsubmit=async e=>{e.preventDefault();try{await fn(e.target);triggerConfetti();render()}catch(x){alert(x.message)}}}
+
+const MET=['Cash','UPI','Bank Transfer','Cheque','Card','Other'];let waRows=[],waMeta={};
+const opt=(list,cur)=>list.map(o=>`<option ${o==cur?'selected':''}>${esc(o)}</option>`).join('');
+
+async function waUpload(f,order){
+  const fd=new FormData();fd.append('file',f);fd.append('order',order);
+  try{const r=await api('/expenses/whatsapp/preview',{method:'POST',body:fd});
+    if(!r.entries.length)return alert('No expenses or labor entries found in this chat file.');
+    waMeta=r;waRows=r.entries.map(e=>({...e,on:!dupOf(e)}));waShow()}catch(x){alert(x.message)}}
+
+function waSum(){const on=waRows.filter(e=>e.on);
+  $('#wasum').textContent=`${on.filter(e=>e.kind=='expense').length} expenses · ${on.filter(e=>e.kind=='labor').length} labor entries selected`+(waRows.filter(dupOf).length?` · ${waRows.filter(dupOf).length} duplicates already in your ledger (skipped on save)`:'')}
+
+function waShow(){
+  const row=(e,i)=>{const L=e.kind=='labor',d=`data-i="${i}"`;
+    return `<div class="border-t border-slate-100 py-3 grid grid-cols-2 gap-2 text-sm transition-all duration-150 ${dupOf(e)?'bg-rose-50/70 p-2.5 rounded-xl border border-rose-100':e.guess?'bg-amber-50/50 p-2.5 rounded-xl border border-amber-100':''}">
+    <div class="col-span-2 flex items-center justify-between text-xs">
+      <label class="flex items-center gap-2 font-semibold text-slate-700 cursor-pointer">
+        <input type="checkbox" class="rounded text-amber-600 focus:ring-amber-500 w-4 h-4 transition" ${e.on?'checked':''} ${d} data-k="on">
+        <span>Include ${e.guess?'<span class="text-amber-600 font-bold" title="Amount guessed">⚠</span>':''}</span>
+      </label>
+      <div class="flex items-center gap-2">
+        <select class="border border-slate-200 rounded-lg px-2 py-0.5 text-xs bg-white font-medium" ${d} data-k="kind">
+          <option value="expense" ${L?'':'selected'}>Expense</option>
+          <option value="labor" ${L?'selected':''}>Labor</option>
+        </select>
+        <span class="text-slate-400 truncate max-w-[120px]">from: ${esc(e.sender)}</span>
+      </div>
+    </div>
+    ${dupOf(e)?'<div class="col-span-2 text-[11px] font-semibold text-rose-600">Duplicate record detected · will be skipped on save</div>':''}
+    <input class="i" ${d} data-k="date" type="date" value="${e.date}">
+    ${L?`<input class="i" ${d} data-k="count" type="number" min="0" placeholder="Headcount" value="${e.count||''}">`
+       :`<input class="i" ${d} data-k="amount" type="number" step="any" placeholder="Amount ₹" value="${e.amount??''}">`}
+    <input class="i col-span-2" ${d} data-k="item" value="${esc(e.item)}" placeholder="Description">
+    ${L?`<input class="i col-span-2" ${d} data-k="amount" type="number" step="any" placeholder="Wages paid ₹ (optional)" value="${e.amount??''}">`
+       :`<select class="i" ${d} data-k="method">${opt([...new Set([e.method,...MET])],e.method)}</select>
+         <input class="i" ${d} data-k="paid_to" placeholder="Paid to" value="${esc(e.paid_to)}">`}
+    ${e.proof_label&&!L?`<div class="col-span-2 text-xs text-slate-500 flex items-center gap-1.5 mt-0.5">📎 <span>${esc(e.proof_label)}</span> ${e.proof?`<button type="button" class="font-semibold text-amber-700 underline hover:text-amber-800" onclick="openFile('/staged/${e.proof}')">preview photo</button>`:'· image omitted in export'}</div>`:''}
+    </div>`};
+
+  $('#wa').innerHTML=card(`
+    <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
+      <div>
+        <h3 class="font-bold text-base text-slate-900">Review WhatsApp Entries (${waRows.length})</h3>
+        <p class="text-xs text-slate-500">Dates parsed as ${waMeta.order=='dmy'?'DD/MM':'MM/DD'} · ${waMeta.skipped} chat messages skipped</p>
+      </div>
+      <span class="text-xs px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 font-semibold animate-pulse">Staged</span>
+    </div>
+    <div id="wasum" class="text-xs font-semibold text-slate-700 py-1 mb-2"></div>
+    <div class="max-h-[60vh] overflow-y-auto space-y-1 pr-1">${waRows.map(row).join('')}</div>
+    <button id="wasave" class="b w-full mt-4">Confirm &amp; Commit to Ledger</button>`);
+  
+  waSum();
+  const h=ev=>{const t=ev.target,i=t.dataset.i;if(i==null)return;const k=t.dataset.k;
+    waRows[i][k]=k=='on'?t.checked:t.value;
+    if(k=='kind'&&ev.type=='change')return waShow();
+    waSum()};
+  $('#wa').oninput=h;$('#wa').onchange=h;
+  $('#wasave').onclick=async()=>{
+    const num=v=>v===''||v==null?null:+v;
+    const rows=waRows.filter(e=>e.on&&e.item&&e.date&&(e.kind=='labor'?(+e.count>0||+e.amount>0):+e.amount>0))
+      .map(e=>({kind:e.kind,item:e.item,amount:num(e.amount),count:+e.count||0,date:e.date,method:e.method,paid_to:e.paid_to||'',proof:e.kind=='expense'?e.proof:null}));
+    if(!rows.length)return alert('No valid entries selected to save');
+    try{const s=await api('/expenses/bulk',{method:'POST',json:rows});
+      triggerConfetti();
+      toast(`Imported ${s.saved} new entries, skipped ${s.skipped} duplicates`);waRows=[];$('#wa').innerHTML=''}catch(x){alert(x.message)}}}
+
+let HL=[],LT=0,hideTot=localStorage.hideTotal==='1';
+const money=n=>hideTot?'₹ ••••••':inr(n);
+function toast(msg){
+  const t=document.createElement('div');
+  t.className='anim-toast fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs sm:text-sm font-medium rounded-xl px-4 py-2.5 shadow-2xl z-50 max-w-[90%] text-center border border-slate-700/60 flex items-center gap-2';
+  t.innerHTML=`<svg class="w-4 h-4 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg><span>${esc(msg)}</span>`;
+  document.body.appendChild(t);
+  setTimeout(()=>{
+    t.style.opacity='0';
+    t.style.transform='translate(-50%, 15px)';
+    t.style.transition='all 0.3s ease';
+    setTimeout(()=>t.remove(),300);
+  },4000);
+}
+const dupOf=e=>e.kind=='labor'?e.dup_labor:e.dup_expense;
+
+function histDraw(){
+  const q=$('#q').value.trim().toLowerCase(),adm=user.can_edit;
+  const F=HL.filter(x=>!q||[x.item,x.paid_to,x.by].some(s=>(s||'').toLowerCase().includes(q)));
+  if(user.can_totals){
+    const ET=HL.reduce((s,x)=>s+x.amount,0);
+    $('#ht').textContent=money(ET+LT);
+    $('#eye').innerHTML=hideTot
+      ?'<svg class="w-5 h-5 transition-transform hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/></svg>'
+      :'<svg class="w-5 h-5 transition-transform hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>';
+    $('#hb').innerHTML=`<span class="font-medium text-slate-700">Materials &amp; Expenses:</span> ${money(ET)} · <span class="font-medium text-slate-700">Labor:</span> ${money(LT)}`;
+    $('#hf').textContent=q?`${F.length} matches · subtotal: ${money(F.reduce((s,x)=>s+x.amount,0))}`:''}
+  else{
+    $('#ht').textContent='🔒 Restricted';
+    $('#hb').textContent=`${HL.length} entries registered (Grand total viewable by authorized users only)`;
+    $('#hf').textContent=q?`${F.length} matches`:''}
+
+  $('#hl').innerHTML=F.length?F.map((x,idx)=>`
+    <div class="anim-card bg-white border border-slate-200/90 rounded-2xl shadow-sm p-4 sm:p-5 mb-3 transition-all duration-200 hover:shadow-md hover:border-slate-300" style="animation-delay: ${Math.min(idx*35, 300)}ms">
+      <div class="flex justify-between items-start gap-3">
+        <div>
+          <h4 class="font-bold text-base text-slate-900 leading-snug">${esc(x.item)}</h4>
+          <div class="flex flex-wrap items-center gap-2 mt-1.5 text-xs text-slate-500">
+            <span class="inline-flex items-center gap-1 font-medium bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-lg">📅 ${x.date}</span>
+            <span class="inline-flex items-center gap-1 font-medium bg-amber-50 text-amber-800 px-2.5 py-0.5 rounded-lg border border-amber-200/50">💳 ${esc(x.method)}</span>
+          </div>
+        </div>
+        <div class="text-right shrink-0">
+          <span class="text-lg font-extrabold text-slate-900 tracking-tight">${inr(x.amount)}</span>
+        </div>
+      </div>
+
+      <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap justify-between items-center text-xs text-slate-500 gap-2">
+        <div>Paid to: <span class="font-semibold text-slate-700">${esc(x.paid_to||'—')}</span> · By: <span class="text-slate-700 font-medium">${esc(x.by)}</span></div>
+        <div class="flex items-center gap-3">
+          ${x.proof?`<button class="text-amber-700 hover:text-amber-800 font-semibold inline-flex items-center gap-1 transition-transform hover:scale-105" onclick="openFile('/expenses/${x.id}/proof')">📎 Receipt</button>`:''}
+          ${adm?`<button class="text-slate-500 hover:text-amber-700 font-medium inline-flex items-center gap-1 transition-colors" onclick="editExp(${x.id})">✎ Edit</button>
+                 <button class="text-slate-400 hover:text-rose-600 font-medium inline-flex items-center gap-1 transition-colors" onclick="delExp(${x.id})">🗑 Delete</button>`:''}
+        </div>
+      </div>
+    </div>`).join(''):card('<p class="text-center text-sm text-slate-500 py-6">No matching expenses found.</p>')}
+
+async function delExp(id){
+  const x=HL.find(e=>e.id==id);if(!x||!confirm(`Delete "${x.item}" (${inr(x.amount)})? This cannot be undone.`))return;
+  try{await api('/expenses/'+id,{method:'DELETE'});HL=HL.filter(e=>e.id!=id);histDraw()}catch(e){alert(e.message)}}
+
+function editExp(id){
+  const x=HL.find(e=>e.id==id),m=document.createElement('div');
+  m.className='fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 transition-opacity';
+  m.innerHTML=`<form class="anim-modal bg-white border border-slate-200 rounded-2xl shadow-2xl p-6 w-full max-w-sm space-y-3.5">
+    <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+      <h3 class="font-bold text-base text-slate-900">Edit Expense</h3>
+      <button type="button" id="mx" class="text-slate-400 hover:text-slate-600 text-xl leading-none transition-transform hover:scale-125">&times;</button>
+    </div>
+    <div><label class="block text-xs font-semibold text-slate-500 mb-1">Item Description</label>
+    <input class="i" name="item" value="${esc(x.item)}" required></div>
+    <div class="grid grid-cols-2 gap-2">
+      <div><label class="block text-xs font-semibold text-slate-500 mb-1">Amount ₹</label><input class="i" name="amount" type="number" step="any" value="${x.amount}" required></div>
+      <div><label class="block text-xs font-semibold text-slate-500 mb-1">Date</label><input class="i" name="date" type="date" value="${x.date}" required></div>
+    </div>
+    <div class="grid grid-cols-2 gap-2">
+      <div><label class="block text-xs font-semibold text-slate-500 mb-1">Method</label><select class="i" name="method">${opt([...new Set([x.method,...MET])],x.method)}</select></div>
+      <div><label class="block text-xs font-semibold text-slate-500 mb-1">Paid To</label><input class="i" name="paid_to" value="${esc(x.paid_to)}"></div>
+    </div>
+    <div class="flex gap-2 pt-2">
+      <button class="b flex-1">Save Changes</button>
+      <button type="button" class="flex-1 border border-slate-200 font-semibold text-sm rounded-xl py-2 text-slate-600 hover:bg-slate-50 transition" id="mx2">Cancel</button>
+    </div></form>`;
+  document.body.appendChild(m);
+  m.querySelector('#mx').onclick=()=>m.remove();m.querySelector('#mx2').onclick=()=>m.remove();
+  m.querySelector('form').onsubmit=async e=>{e.preventDefault();
+    try{Object.assign(x,await api('/expenses/'+id,{method:'PUT',json:Object.fromEntries(new FormData(e.target))}));triggerConfetti();m.remove();histDraw()}catch(err){alert(err.message)}}}
+
+let LL=[];
+function labDraw(){const adm=user.can_edit;
+  $('#ll').innerHTML=LL.length?LL.map((x,idx)=>`
+    <div class="anim-card bg-white border border-slate-200/90 rounded-2xl shadow-sm p-4 sm:p-5 mb-3 transition-all duration-200 hover:shadow-md hover:border-slate-300" style="animation-delay: ${Math.min(idx*35, 300)}ms">
+      <div class="flex justify-between items-start">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-bold text-slate-900">${x.date}</span>
+            <span class="text-xs px-2.5 py-0.5 rounded-full ${x.count?'bg-indigo-50 text-indigo-700 font-semibold border border-indigo-100':'bg-slate-100 text-slate-600'}">
+              ${x.count?x.count+' workers present':'Wage-only entry'}
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 mt-1">${esc(x.notes||'No notes')} · logged by <span class="font-medium text-slate-700">${esc(x.by)}</span></p>
+        </div>
+        <div class="text-right">
+          ${x.amount?`<span class="text-base font-extrabold text-slate-900">${inr(x.amount)}</span>`:'<span class="text-xs text-slate-400 font-medium">No wage logged</span>'}
+        </div>
+      </div>
+      ${adm?`<div class="mt-3 pt-2 border-t border-slate-100 flex justify-end gap-3 text-xs">
+        <button class="text-slate-500 hover:text-amber-700 font-medium transition-colors" onclick="editLab(${x.id})">✎ Edit</button>
+        <button class="text-slate-400 hover:text-rose-600 font-medium transition-colors" onclick="delLab(${x.id})">🗑 Delete</button>
+      </div>`:''}
+    </div>`).join(''):card('<p class="text-center text-sm text-slate-500 py-6">No labor records logged yet.</p>')}
+
+async function delLab(id){
+  const x=LL.find(e=>e.id==id);if(!x||!confirm(`Delete labor log for ${x.date}? This cannot be undone.`))return;
+  try{await api('/labor/'+id,{method:'DELETE'});LL=LL.filter(e=>e.id!=id);labDraw()}catch(e){alert(e.message)}}
+
+function editLab(id){
+  const x=LL.find(e=>e.id==id),m=document.createElement('div');
+  m.className='fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50';
+  m.innerHTML=`<form class="anim-modal bg-white border border-slate-200 rounded-2xl shadow-2xl p-6 w-full max-w-sm space-y-3.5">
+    <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+      <h3 class="font-bold text-base text-slate-900">Edit Labor Entry</h3>
+      <button type="button" id="mx" class="text-slate-400 hover:text-slate-600 text-xl leading-none transition-transform hover:scale-125">&times;</button>
+    </div>
+    <div class="grid grid-cols-2 gap-2">
+      <div><label class="block text-xs font-semibold text-slate-500 mb-1">Date</label><input class="i" name="date" type="date" value="${x.date}" required></div>
+      <div><label class="block text-xs font-semibold text-slate-500 mb-1">Headcount</label><input class="i" name="count" type="number" min="0" value="${x.count}" required></div>
+    </div>
+    <div><label class="block text-xs font-semibold text-slate-500 mb-1">Wages Paid ₹</label><input class="i" name="amount" type="number" step="any" value="${x.amount??''}" placeholder="Optional"></div>
+    <div><label class="block text-xs font-semibold text-slate-500 mb-1">Notes</label><input class="i" name="notes" value="${esc(x.notes)}"></div>
+    <div class="flex gap-2 pt-2">
+      <button class="b flex-1">Save Changes</button>
+      <button type="button" class="flex-1 border border-slate-200 font-semibold text-sm rounded-xl py-2 text-slate-600 hover:bg-slate-50 transition" id="mx2">Cancel</button>
+    </div></form>`;
+  document.body.appendChild(m);
+  m.querySelector('#mx').onclick=()=>m.remove();m.querySelector('#mx2').onclick=()=>m.remove();
+  m.querySelector('form').onsubmit=async e=>{e.preventDefault();
+    const d=Object.fromEntries(new FormData(e.target));if(d.amount==='')delete d.amount;
+    try{Object.assign(x,await api('/labor/'+id,{method:'PUT',json:d}));triggerConfetti();m.remove();labDraw()}catch(err){alert(err.message)}}}
+
+let SL=[];
+function stkDraw(){const ed=user.can_edit;
+  $('#sl').innerHTML=SL.length?SL.map((x,idx)=>`
+    <div class="anim-card bg-white border border-slate-200/90 rounded-2xl shadow-sm p-4 sm:p-5 mb-3 transition-all duration-200 hover:shadow-md hover:border-slate-300" style="animation-delay: ${Math.min(idx*35, 300)}ms">
+      <div class="flex justify-between items-start">
+        <div>
+          <h4 class="font-bold text-base text-slate-900">${esc(x.material)}</h4>
+          <div class="text-xs text-slate-500 mt-1">📅 ${x.date} ${x.supplier?'· Supplier: <span class="text-slate-700 font-medium">'+esc(x.supplier)+'</span>':''}</div>
+          <div class="text-xs text-slate-400 mt-0.5">Logged by ${esc(x.by)}</div>
+        </div>
+        <div class="text-right">
+          <span class="inline-block px-3 py-1 bg-amber-50 text-amber-900 font-extrabold text-sm rounded-xl border border-amber-200/60 shadow-sm">
+            ${x.qty} ${esc(x.unit)}
+          </span>
+        </div>
+      </div>
+      ${ed?`<div class="mt-3 pt-2 border-t border-slate-100 flex justify-end gap-3 text-xs">
+        <button class="text-slate-500 hover:text-amber-700 font-medium transition-colors" onclick="editStk(${x.id})">✎ Edit</button>
+        <button class="text-slate-400 hover:text-rose-600 font-medium transition-colors" onclick="delStk(${x.id})">🗑 Delete</button>
+      </div>`:''}
+    </div>`).join(''):card('<p class="text-center text-sm text-slate-500 py-6">No material stock entries recorded.</p>')}
+
+async function delStk(id){
+  const x=SL.find(e=>e.id==id);if(!x||!confirm(`Delete ${x.qty} ${x.unit} of ${x.material}? This cannot be undone.`))return;
+  try{await api('/stock/'+id,{method:'DELETE'});SL=SL.filter(e=>e.id!=id);stkDraw()}catch(e){alert(e.message)}}
+
+function editStk(id){
+  const x=SL.find(e=>e.id==id),m=document.createElement('div');
+  m.className='fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50';
+  m.innerHTML=`<form class="anim-modal bg-white border border-slate-200 rounded-2xl shadow-2xl p-6 w-full max-w-sm space-y-3.5">
+    <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+      <h3 class="font-bold text-base text-slate-900">Edit Stock Entry</h3>
+      <button type="button" id="mx" class="text-slate-400 hover:text-slate-600 text-xl leading-none transition-transform hover:scale-125">&times;</button>
+    </div>
+    <div><label class="block text-xs font-semibold text-slate-500 mb-1">Material Name</label><input class="i" name="material" value="${esc(x.material)}" required></div>
+    <div class="grid grid-cols-2 gap-2">
+      <div><label class="block text-xs font-semibold text-slate-500 mb-1">Quantity</label><input class="i" name="qty" type="number" step="any" value="${x.qty}" required></div>
+      <div><label class="block text-xs font-semibold text-slate-500 mb-1">Unit</label><input class="i" name="unit" value="${esc(x.unit)}" required></div>
+    </div>
+    <div class="grid grid-cols-2 gap-2">
+      <div><label class="block text-xs font-semibold text-slate-500 mb-1">Date</label><input class="i" name="date" type="date" value="${x.date}" required></div>
+      <div><label class="block text-xs font-semibold text-slate-500 mb-1">Supplier</label><input class="i" name="supplier" value="${esc(x.supplier)}"></div>
+    </div>
+    <div class="flex gap-2 pt-2">
+      <button class="b flex-1">Save Changes</button>
+      <button type="button" class="flex-1 border border-slate-200 font-semibold text-sm rounded-xl py-2 text-slate-600 hover:bg-slate-50 transition" id="mx2">Cancel</button>
+    </div></form>`;
+  document.body.appendChild(m);
+  m.querySelector('#mx').onclick=()=>m.remove();m.querySelector('#mx2').onclick=()=>m.remove();
+  m.querySelector('form').onsubmit=async e=>{e.preventDefault();
+    try{Object.assign(x,await api('/stock/'+id,{method:'PUT',json:Object.fromEntries(new FormData(e.target))}));triggerConfetti();m.remove();stkDraw()}catch(err){alert(err.message)}}}
+
+async function setPerm(id,k,el){
+  try{await api('/team/'+id+'/permissions',{method:'PATCH',json:{[k]:el.checked}});triggerConfetti();toast('Permission updated')}
+  catch(e){el.checked=!el.checked;alert(e.message)}}
+
+async function render(){
+  const v=$('#view');
+  if(tab=='expenses'){
+    v.innerHTML=card(`
+      <h3 class="font-bold text-base text-slate-900 mb-3 flex items-center gap-2">
+        <span>Record Daily Expense</span>
+      </h3>
+      <form id="f" class="grid grid-cols-2 gap-3">
+        <div class="col-span-2">
+          <label class="block text-xs font-semibold text-slate-500 mb-1">Item / Description</label>
+          ${field('item','e.g. 50 bags Ultratech cement, sand lorry','text','required')}
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">Amount ₹</label>
+          ${field('amount','Amount in ₹','number','required step="any"')}
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">Date</label>
+          <input class="i" name="date" type="date" value="${today()}" required>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">Payment Method</label>
+          <select class="i" name="method"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Cheque</option><option>Card</option><option>Other</option></select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-500 mb-1">Paid To (Vendor/Worker)</label>
+          ${field('paid_to','e.g. Ramesh Hardware, Mason lead')}
+        </div>
+        <div class="col-span-2">
+          <label class="block text-xs font-semibold text-slate-500 mb-1">Receipt / Bill Proof (Optional)</label>
+          <input class="i text-xs cursor-pointer file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-50 file:text-amber-700 hover:file:bg-amber-100 transition" name="proof" type="file" accept="image/*,.pdf">
+        </div>
+        <button class="b col-span-2">Add Expense to Ledger</button>
+      </form>`)
+    +card(`
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base text-slate-900">Bulk Ingestion &amp; Migration</h3>
+          <p class="text-xs text-slate-500">Import past records from exported WhatsApp chats (.zip/.txt) or spreadsheets</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 mt-4 pt-3 border-t border-slate-100 text-sm">
+        <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 text-slate-700 hover:border-amber-500 hover:text-amber-700 hover:shadow-sm cursor-pointer font-semibold text-xs transition bg-slate-50">
+          <span>⬆ Import CSV</span><input id="csv" type="file" accept=".csv" class="hidden">
+        </label>
+        <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 text-slate-700 hover:border-amber-500 hover:text-amber-700 hover:shadow-sm cursor-pointer font-semibold text-xs transition bg-slate-50">
+          <span>💬 Import WhatsApp (.zip / .txt)</span><input id="wafile" type="file" accept=".txt,.zip" class="hidden">
+        </label>
+        <select id="waorder" class="border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs bg-white font-medium text-slate-600 outline-none focus:ring-2 focus:ring-amber-500/20">
+          <option value="auto">Chat dates: Auto-detect</option>
+          <option value="dmy">Dates: DD/MM/YY</option>
+          <option value="mdy">Dates: MM/DD/YY</option>
+        </select>
+      </div>
+      <p class="text-[11px] text-slate-400 mt-2">CSV columns: date,item,amount,method,paid_to · WhatsApp: Choose "Export Chat" (Include media to keep receipts) and drop the archive directly.</p>`)
+    +'<div id="wa"></div>';
+    wire('#f',async f=>{await api('/expenses',{method:'POST',body:new FormData(f)})});
+    $('#csv').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const fd=new FormData();fd.append('file',f);
+      try{const r=await api('/expenses/import',{method:'POST',body:fd});
+        triggerConfetti();
+        toast(`Imported ${r.imported} new entries, skipped ${r.duplicates} duplicates`+(r.skipped_rows.length?` · ${r.skipped_rows.length} unreadable rows (${r.skipped_rows.join(', ')})`:''))}catch(x){alert(x.message)}};
+    $('#wafile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)waUpload(f,$('#waorder').value)};
+  }
+  if(tab=='history'){
+    const [e,t]=await Promise.all([api('/expenses'),user.can_totals?api('/totals'):null]);
+    HL=e;LT=t?t.labor:0;
+    v.innerHTML=card(`
+      <div class="flex items-center justify-between mb-1">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Project Outlay</span>
+        ${user.can_totals?`<button id="eye" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100 transition" aria-label="Toggle total visibility"></button>`:''}
+      </div>
+      <div id="ht" class="text-3xl font-black text-slate-900 tracking-tight transition-all duration-300"></div>
+      <div id="hb" class="text-xs text-slate-500 mt-1"></div>
+      <div class="mt-4 pt-3 border-t border-slate-100">
+        <input id="q" class="i" placeholder="🔍 Search description, vendor or nickname…">
+        <div id="hf" class="text-xs font-semibold text-amber-800 mt-1.5"></div>
+      </div>`)+'<div id="hl" class="space-y-3"></div>';
+    $('#q').oninput=histDraw;
+    if(user.can_totals)$('#eye').onclick=()=>{hideTot=!hideTot;localStorage.hideTotal=hideTot?'1':'0';histDraw()};
+    histDraw();
+  }
+  if(tab=='labor'){
+    LL=await api('/labor');
+    v.innerHTML=card(`
+      <h3 class="font-bold text-base text-slate-900 mb-3">Daily Labor &amp; Wage Log</h3>
+      <form id="f" class="grid grid-cols-2 gap-3">
+        <div><label class="block text-xs font-semibold text-slate-500 mb-1">Date</label><input class="i" name="date" type="date" value="${today()}" required></div>
+        <div><label class="block text-xs font-semibold text-slate-500 mb-1">Worker Headcount</label>${field('count','Number of labourers','number','required min="0"')}</div>
+        <div><label class="block text-xs font-semibold text-slate-500 mb-1">Wages Paid ₹ (Optional)</label>${field('amount','Wage sum ₹','number','step="any"')}</div>
+        <div><label class="block text-xs font-semibold text-slate-500 mb-1">Work Notes</label>${field('notes','e.g. 1st floor pillar curing')}</div>
+        <button class="b col-span-2">Log Headcount &amp; Wages</button>
+      </form>`)+'<div id="ll" class="space-y-3"></div>';
+    labDraw();
+    wire('#f',f=>{const d=Object.fromEntries(new FormData(f));if(d.amount==='')delete d.amount;return api('/labor',{method:'POST',json:d})});
+  }
+  if(tab=='stock'){
+    SL=await api('/stock');
+    v.innerHTML=card(`
+      <h3 class="font-bold text-base text-slate-900 mb-3">Material Inventory Intake</h3>
+      <form id="f" class="grid grid-cols-2 gap-3">
+        <div class="col-span-2"><label class="block text-xs font-semibold text-slate-500 mb-1">Material Name</label>${field('material','e.g. TMT Steel 12mm, Red Bricks','text','required')}</div>
+        <div><label class="block text-xs font-semibold text-slate-500 mb-1">Date Delivered</label><input class="i" name="date" type="date" value="${today()}" required></div>
+        <div class="grid grid-cols-2 gap-2">
+          <div><label class="block text-xs font-semibold text-slate-500 mb-1">Qty</label>${field('qty','100','number','required step="any"')}</div>
+          <div><label class="block text-xs font-semibold text-slate-500 mb-1">Unit</label>${field('unit','bags/tons','text','required')}</div>
+        </div>
+        <div class="col-span-2"><label class="block text-xs font-semibold text-slate-500 mb-1">Supplier / Dealer</label>${field('supplier','e.g. Mahadev Traders')}</div>
+        <button class="b col-span-2">Record Material Inward</button>
+      </form>`)+'<div id="sl" class="space-y-3"></div>';
+    stkDraw();
+    wire('#f',f=>api('/stock',{method:'POST',json:Object.fromEntries(new FormData(f))}));
+  }
+  if(tab=='docs'){
+    if(!user.can_docs){v.innerHTML=card('<div class="text-center py-8"><span class="text-4xl inline-block mb-2">🔒</span><h4 class="font-bold text-slate-800">Document Vault is Locked</h4><p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">House blueprints and sanctions are protected. Ask the admin to toggle document access for your profile.</p></div>');return}
+    const L=await api('/documents');
+    v.innerHTML=(user.role=='admin'?card(`
+      <h3 class="font-bold text-base text-slate-900 mb-3">Store Official Plan / Permit</h3>
+      <form id="f" class="space-y-3">
+        <div><label class="block text-xs font-semibold text-slate-500 mb-1">Document Title</label>${field('title','e.g. Sanctioned Blueprint 1st Floor, Bescom NOC','text','required')}</div>
+        <div><label class="block text-xs font-semibold text-slate-500 mb-1">File (PDF or Image)</label><input class="i text-xs cursor-pointer file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-50 file:text-amber-700 hover:file:bg-amber-100 transition" name="file" type="file" accept="image/*,.pdf" required></div>
+        <button class="b w-full">Securely Store Document</button>
+      </form>`):'')
+    +(L.length?L.map((x,idx)=>`
+      <div class="anim-card bg-white border border-slate-200/90 rounded-2xl shadow-sm p-4 sm:p-5 mb-3 transition-all duration-200 hover:shadow-md hover:border-slate-300" style="animation-delay: ${Math.min(idx*35, 300)}ms">
+        <div class="flex justify-between items-center">
+          <div>
+            <h4 class="font-bold text-slate-900">${esc(x.title)}</h4>
+            <span class="text-xs text-slate-400">Added by ${esc(x.by)}</span>
+          </div>
+          <button class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 hover:bg-amber-100 font-semibold text-xs transition-transform hover:scale-105 active:scale-95" onclick="openFile('/documents/${x.id}/file')">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            <span>Open File</span>
+          </button>
+        </div>
+      </div>`).join(''):card('<p class="text-center text-sm text-slate-500 py-6">No documents saved yet.</p>'));
+    if(user.role=='admin')wire('#f',f=>api('/documents',{method:'POST',body:new FormData(f)}));
+  }
+  if(tab=='team'){
+    const t=await api('/members');
+    v.innerHTML=card(`
+      <h3 class="font-bold text-base text-slate-900 mb-2">Invite Collaborator to Project</h3>
+      <form id="f" class="flex gap-2">
+        <div class="flex-1">${field('email','family or supervisor email','email','required')}</div>
+        <button class="b shrink-0">Invite</button>
+      </form>
+      <p class="text-xs text-slate-400 mt-2">Registered users are linked immediately; new users join this project when they sign up with this email.</p>`)
+    +t.members.map((m,idx)=>{
+      const initials = (m.nickname || m.email || '?').slice(0, 2).toUpperCase();
+      return `
+        <div class="anim-card bg-white border border-slate-200/90 rounded-2xl shadow-sm p-4 sm:p-5 mb-3 transition-all duration-200 hover:shadow-md hover:border-slate-300" style="animation-delay: ${Math.min(idx*35, 300)}ms">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-slate-100 to-slate-200 border border-slate-200 flex items-center justify-center font-bold text-slate-700 text-xs shrink-0 shadow-inner">
+                ${initials}
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-slate-900">${esc(m.nickname)}</span>
+                  <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${m.role=='admin'?'bg-amber-100 text-amber-800 border border-amber-200/60':'bg-slate-100 text-slate-600'}">${m.role}</span>
+                </div>
+                <span class="text-xs text-slate-400">${esc(m.email)}</span>
+              </div>
+            </div>
+            ${m.role=='admin'?'<span class="text-xs font-semibold text-slate-400 italic">Full project privileges</span>':`
+              <div class="flex items-center gap-3 text-xs bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 shadow-inner">
+                <label class="flex items-center gap-1.5 cursor-pointer font-medium text-slate-700 hover:text-slate-900">
+                  <input type="checkbox" class="rounded text-amber-600 focus:ring-amber-500 transition" ${m.can_docs?'checked':''} onchange="setPerm(${m.id},'can_view_docs',this)">
+                  <span>Documents</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer font-medium text-slate-700 hover:text-slate-900">
+                  <input type="checkbox" class="rounded text-amber-600 focus:ring-amber-500 transition" ${m.can_totals?'checked':''} onchange="setPerm(${m.id},'can_view_totals',this)">
+                  <span>Totals</span>
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer font-medium text-slate-700 hover:text-slate-900">
+                  <input type="checkbox" class="rounded text-amber-600 focus:ring-amber-500 transition" ${m.can_edit?'checked':''} onchange="setPerm(${m.id},'can_edit_entries',this)">
+                  <span>Can Edit</span>
+                </label>
+              </div>`}
+          </div>
+        </div>`}).join('')
+    +(t.invites.length?card(`<h4 class="font-bold text-xs uppercase tracking-wider text-slate-500 mb-2">Pending Invitations</h4><div class="space-y-1.5 text-xs text-slate-600">${t.invites.map(i=>`<div class="flex items-center gap-1.5">✉️ <span class="font-medium">${esc(i)}</span></div>`).join('')}</div>`):'');
+    wire('#f',async f=>{const r=await api('/invite',{method:'POST',json:Object.fromEntries(new FormData(f))});toast(r.added?'Linked directly! User already has an account.':'Invite stored. They will join upon registration.')});
+  }
+}
+start();
+</script>
+</body>
+</html>
