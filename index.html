@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Confetti script for celebration feedback on saves & imports -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
@@ -98,12 +99,115 @@
     .anim-toast {
       animation: toastSlide 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
+
+    /* ================= NESTIFY "SWAYLINE" LANDING HERO (no external images) ================= */
+    #hero{position:fixed;inset:0;z-index:40;overflow:hidden;background:#0F172A;font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+    .hl{position:absolute;inset:0;display:flex;flex-direction:column;color:var(--fg);background-color:var(--bg);overflow:hidden;isolation:isolate}
+    .hl>*{position:relative;z-index:1}
+    .hl::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+    .hl.p{z-index:1;background-color:#E6E2D6;--bg:#E6E2D6;--fg:#18181B;--ac:#B45309;--pb:rgba(24,24,27,.22);--ln:rgba(24,24,27,.06);--ln2:rgba(24,24,27,.11);
+      background-image:radial-gradient(120% 80% at 18% 8%,rgba(255,255,255,.6),transparent 60%),radial-gradient(90% 70% at 92% 100%,rgba(176,130,70,.2),transparent 60%),
+        linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px),linear-gradient(var(--ln2) 1px,transparent 1px),linear-gradient(90deg,var(--ln2) 1px,transparent 1px);
+      background-size:auto,auto,56px 56px,56px 56px,280px 280px,280px 280px}
+    .hl.p::before{mix-blend-mode:multiply;opacity:.4}
+    .hl.s{z-index:2;background-color:#0F172A;--bg:#0F172A;--fg:#F8FAFC;--ac:#F59E0B;--pb:rgba(248,250,252,.24);--ln:rgba(148,163,184,.09);--ln2:rgba(148,163,184,.18);
+      background-image:radial-gradient(110% 80% at 82% 0,rgba(59,130,246,.2),transparent 60%),radial-gradient(90% 70% at 8% 100%,rgba(245,158,11,.11),transparent 60%),
+        linear-gradient(var(--ln) 1px,transparent 1px),linear-gradient(90deg,var(--ln) 1px,transparent 1px),linear-gradient(var(--ln2) 1px,transparent 1px),linear-gradient(90deg,var(--ln2) 1px,transparent 1px);
+      background-size:auto,auto,56px 56px,56px 56px,280px 280px,280px 280px}
+    .hl.s::before{filter:invert(1);opacity:.09}
+    .hb{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 12px;padding:max(16px,env(safe-area-inset-top)) clamp(16px,3vw,40px) 0}
+    .hw{display:flex;align-items:center;gap:9px;font:700 20px/1 'Space Grotesk',sans-serif;letter-spacing:.06em;color:#fff}
+    .hw svg{color:inherit}
+    .hp{display:flex;align-items:center;justify-content:center;gap:6px;order:3;width:100%;margin-top:2px}
+    .hd{font-style:normal;opacity:.35;font-size:12px;color:#fff}
+    .hpill{font:600 11px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:.7em 1.1em;border-radius:999px;border:1px solid rgba(255,255,255,.4);color:#fff;background:transparent;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+    .hpill:hover{border-color:#fff}
+    .hpill.on{background:#fff;color:#000;border-color:#fff}
+    .hsign,.hcta{background:#F59E0B;color:#0F172A;font-family:Inter,sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;cursor:pointer;border:0;transition:transform .15s,box-shadow .2s,background .2s}
+    .hsign{font-size:13px;padding:.8em 1.35em;border-radius:10px;box-shadow:0 6px 18px rgba(245,158,11,.25)}
+    .hcta{font-size:15px;padding:1.05em 2em;border-radius:12px;box-shadow:0 10px 28px rgba(245,158,11,.3)}
+    .hsign:hover,.hcta:hover{background:#FBBF24;transform:translateY(-2px);box-shadow:0 12px 32px rgba(245,158,11,.45)}
+    .hsign:focus-visible,.hcta:focus-visible,.hpill:focus-visible{outline:2px solid #F59E0B;outline-offset:3px}
+    .hst{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 5vw}
+    .heb{font:600 13px/1 Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--ac)}
+    .hh{margin:.4em 0 .55em;font:700 var(--hs,64px)/1 'Space Grotesk',sans-serif;letter-spacing:-.03em;white-space:nowrap;transition:opacity .22s}
+    .hh.fd{opacity:0}
+    .hhint{margin-top:14px;font:500 12px/1.4 Inter,sans-serif;opacity:.7;color:#fff}
+    .hf{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;padding:14px 16px max(14px,env(safe-area-inset-bottom));color:#fff;border-top:1px solid rgba(255,255,255,.35);
+      font:600 clamp(9px,1.05vw,12px)/1.2 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+    .hf i{font-style:normal;opacity:.5}
+    /* nav, CTA and footer exist ONCE, above both layers (z-index 10). huiA = text/outline bits, blended with 'difference' so they read dark on the light side and light on the dark side; huiB = the amber buttons, drawn normally. The cord and bob stay above both (z 11/12). */
+    #huiA,#huiB{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;pointer-events:none}
+    #huiA{mix-blend-mode:difference}
+    #huiA .hpill,#huiB .hsign,#huiB .hcta{pointer-events:auto}
+    .gh{visibility:hidden}   /* invisible placeholders keep all four layouts pixel-identical */
+    #hsv{position:absolute;inset:0;width:100%;height:100%;z-index:11;pointer-events:none}
+    #hbob{position:absolute;left:0;top:0;z-index:12;width:112px;height:170px;margin:-85px 0 0 -56px;border-radius:50% / 42%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;outline:none}
+    #hbob.dg{cursor:grabbing}
+    #hbob:focus-visible{box-shadow:0 0 0 3px #F59E0B}
+    @media (max-aspect-ratio:1/1){.hp{order:3;width:100%;justify-content:center}}
+    @media (prefers-reduced-motion:reduce){.hh,.hsign,.hcta{transition:none}}
+    /* sign-in / create-account overlay: glassmorphic slate with amber focus rings */
+    .auth-ov{background:rgba(15,23,42,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .25s ease}
+    .auth-ov.on{opacity:1}
+    #auth form{background:rgba(15,23,42,.94)!important;border:1px solid rgba(255,255,255,.12)!important;box-shadow:0 24px 70px rgba(0,0,0,.55)!important}
+    #auth h1{color:#F8FAFC!important;font-family:'Space Grotesk',sans-serif;letter-spacing:-.01em}
+    #auth .text-center p,#auth label{color:#94a3b8!important}
+    #auth .i{background:rgba(255,255,255,.06)!important;border-color:rgba(255,255,255,.14)!important;color:#F8FAFC!important}
+    #auth .i::placeholder{color:#64748b}
+    #auth .i:focus{border-color:#F59E0B!important;box-shadow:0 0 0 3px rgba(245,158,11,.35)!important}
+    #auth .b{background:#F59E0B!important;color:#0F172A!important;font-weight:700}
+    #auth .b:hover{background:#FBBF24!important}
+    #auth #swap{color:#FBBF24!important}
+    #aerr{color:#fda4af!important}
+    #atabs button{padding:.55rem .5rem;border-radius:.6rem;color:#94a3b8;transition:background .2s,color .2s}
+    #atabs button.on{background:#F59E0B;color:#0F172A}
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col font-sans selection:bg-amber-100 selection:text-amber-900">
 
-  <!-- AUTH SCREEN -->
-  <div id="auth" class="w-full max-w-md mx-auto p-4 my-auto hidden">
+  <!-- LANDING HERO "Swayline" (shown before login) -->
+  <section id="hero" class="hidden" aria-label="Nestify, construction ledger and site command">
+    <div id="hl1" class="hl p"></div>
+    <div id="hl2" class="hl s"></div>
+    <div id="huiA"></div>
+    <div id="huiB"></div>
+    <svg id="hsv" aria-hidden="true">
+      <defs>
+        <linearGradient id="gBr" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#5c3d0a"/><stop offset=".2" stop-color="#c99a3b"/><stop offset=".42" stop-color="#f7de8f"/><stop offset=".6" stop-color="#d3a23f"/><stop offset=".88" stop-color="#835813"/><stop offset="1" stop-color="#4f3408"/></linearGradient>
+        <linearGradient id="gSt" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#4b5563"/><stop offset=".3" stop-color="#f3f4f6"/><stop offset=".55" stop-color="#9ca3af"/><stop offset="1" stop-color="#374151"/></linearGradient>
+        <linearGradient id="gPl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e5e7eb"/><stop offset="1" stop-color="#6b7280"/></linearGradient>
+        <filter id="gSh" x="-60%" y="-20%" width="220%" height="150%"><feDropShadow dx="6" dy="10" stdDeviation="6" flood-color="#000" flood-opacity=".38"/></filter>
+      </defs>
+      <line id="hguide" stroke="#F59E0B" stroke-opacity=".3" stroke-width="1.5" stroke-dasharray="3 7"/>
+      <g filter="url(#gSh)" stroke-linecap="round">
+        <line id="hc0" stroke="#2a2113" stroke-opacity=".55" stroke-width="6.5"/>
+        <line id="hc1" stroke="#e8dcc0" stroke-width="4.6"/>
+        <line id="hc2" stroke="#8f7a4e" stroke-width="4.6" stroke-dasharray="2.2 2.8" stroke-opacity=".85"/>
+      </g>
+      <g id="hpl"><rect x="-38" y="-44" width="76" height="56" rx="9" fill="url(#gPl)" stroke="#4b5563" stroke-width="1.2"/>
+        <circle cx="-21" cy="-9" r="5" fill="#cbd5e1" stroke="#4b5563"/><circle cx="21" cy="-9" r="5" fill="#cbd5e1" stroke="#4b5563"/>
+        <path d="M-25 -9h8M17 -9h8" stroke="#4b5563" stroke-width="1.4"/></g>
+      <g id="hsh"><rect x="-11" y="22" width="22" height="7" rx="2" fill="url(#gSt)" stroke="#374151" stroke-width=".7"/>
+        <path d="M-9 28v12a9 9 0 0 0 18 0V28" fill="none" stroke="url(#gSt)" stroke-width="5" stroke-linecap="round"/></g>
+      <g id="hbg"><g filter="url(#gSh)">
+        <circle cx="0" cy="2" r="7" fill="none" stroke="url(#gSt)" stroke-width="3.4"/>
+        <rect x="-15" y="7" width="30" height="20" rx="5" fill="url(#gSt)" stroke="#374151" stroke-width=".8"/>
+        <path d="M-15 14h30M-15 20h30" stroke="#374151" stroke-opacity=".5"/>
+        <path d="M-22 27H22L26 42C27 70 16 112 0 150C-16 112-27 70-26 42Z" fill="url(#gBr)" stroke="#5a3d0c" stroke-width=".8"/>
+        <path d="M-26 42h52M-25 54h50" stroke="#4f3408" stroke-opacity=".55"/>
+        <path d="M-4 30C-12 60-9 100-3 136" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+        <path d="M-7 132H7L0 160Z" fill="url(#gSt)" stroke="#374151" stroke-width=".6"/>
+      </g></g>
+    </svg>
+    <div id="hbob" role="button" tabindex="0" aria-label="Plumb bob. Drag or throw it to swing the wipe line. Press Enter to open sign in."></div>
+  </section>
+
+  <!-- AUTH SCREEN (opens as an overlay over the hero) -->
+  <div id="auth" class="auth-ov fixed inset-0 z-[60] hidden flex items-center justify-center overflow-y-auto p-4" role="dialog" aria-modal="true" aria-label="Sign in to Nestify">
+  <div class="relative my-auto w-full max-w-md">
+    <button type="button" id="aclose" class="absolute right-1 top-0 z-10 grid h-9 w-9 place-items-center rounded-full text-lg text-slate-300 transition hover:bg-white/10 hover:text-white" aria-label="Close">✕</button>
     <div class="text-center mb-6 anim-card">
       <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-600 to-amber-500 text-white shadow-xl shadow-amber-600/30 mb-3 hover:rotate-6 transition-transform duration-300">
         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
@@ -112,6 +216,7 @@
       <p class="text-sm text-slate-500 mt-1">Smart site ledger for home construction & budgets.</p>
     </div>
 
+    <div id="atabs" class="mb-3 grid grid-cols-2 rounded-xl border border-white/10 bg-white/5 p-1 text-xs font-bold uppercase tracking-wider"><button type="button" data-r="0">Sign In</button><button type="button" data-r="1">Create Account</button></div>
     <form id="af" class="bg-white border border-slate-200/90 rounded-2xl shadow-xl shadow-slate-200/50 p-6 space-y-4 anim-card">
       <div>
         <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Email Address</label>
@@ -135,7 +240,7 @@
       <button class="b w-full" id="abtn">Log in</button>
       <button type="button" id="swap" class="text-sm font-semibold text-amber-700 hover:text-amber-800 w-full pt-1 transition">New here? Create account</button>
     </form>
-  </div>
+  </div></div>
 
   <!-- MAIN APP CONTAINER -->
   <div id="app" class="w-full max-w-3xl mx-auto p-4 sm:p-6 hidden flex-1 flex flex-col">
@@ -173,6 +278,89 @@
   </div>
 
 <script>
+/* "Swayline": a plumb bob pendulum whose cord is the wipe line between the Problem layer (left) and the Solution layer (right). */
+(function(){
+  const TXT={p:['Lost paper bills?','Unclear labor dues?','Budget surprises?'],s:['Every rupee logged.','Attendance synced.','Live site totals.']},
+    PILLS=['Expenses','Labor','Materials'],FOOT=['Daily expenses','Labor attendance','Material stock','Cloud backed'],
+    ICON='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.2V20h13V10.2"/><path d="M9.5 20v-5.5h5V20" fill="currentColor" stroke="none" opacity=".35"/><path d="M2 20h20" stroke-width="2.4"/></svg>';
+  const g=id=>document.getElementById(id),root=g('hero'),lp=g('hl1'),ls=g('hl2'),bob=g('hbob');
+  /* T(role): p/s = split layers (eyebrow + headline only), a = blended text chrome, b = amber buttons. Everything else is a hidden placeholder so all four stack identically. */
+  const T=r=>{const lay=r=='p'||r=='s',A=r=='a',B=r=='b',v=(ok,c)=>ok?c:c+' gh',tag=r=='p'?'h1':'div';
+    return `<header class="hb"><div class="${v(A,'hw')}">${ICON}<span>NESTIFY</span></div>
+    <nav class="${v(A,'hp')}" aria-label="Topics">${PILLS.map((p,i)=>(i?'<i class="hd">•</i>':'')+`<button type="button" class="hpill" data-pill="${i}">${p}</button>`).join('')}</nav>
+    <button type="button" class="${v(B,'hsign')}" data-auth>Sign in</button></header>
+    <main class="hst"><p class="${v(lay,'heb')}">${r=='s'?'Nestify ledger':'Site chaos'}</p><${tag} class="${v(lay,'hh')}">${TXT[r=='s'?'s':'p'][0]}</${tag}>
+    <button type="button" class="${v(B,'hcta')}" data-auth>Enter site ledger →</button><p class="${v(A,'hhint')}">Drag the plumb bob or click to open your project</p></main>
+    <footer class="${v(A,'hf')}">${FOOT.map((f,i)=>(i?'<i>•</i>':'')+`<span>${f}</span>`).join('')}</footer>`};
+  lp.innerHTML=T('p');ls.innerHTML=T('s');g('huiA').innerHTML=T('a');g('huiB').innerHTML=T('b');
+  ls.setAttribute('aria-hidden','true');   /* the top layer is a visual twin */
+  const heads=[...root.querySelectorAll('#hl1 .hh,#hl2 .hh')],pills=[...root.querySelectorAll('.hpill')];
+  const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),tNow=()=>performance.now()/1000;
+
+  /* ----- headline pairs ----- */
+  let idx=0,skip=false;
+  const paint=()=>pills.forEach(p=>p.classList.toggle('on',+p.dataset.pill==idx));
+  function setIdx(i,manual){
+    if(manual&&i==idx)return;idx=i;if(manual)skip=true;paint();
+    heads.forEach(h=>h.classList.add('fd'));
+    setTimeout(()=>{heads[0].textContent=TXT.p[idx];heads[1].textContent=TXT.s[idx];heads.forEach(h=>h.classList.remove('fd'))},230)}
+  root.addEventListener('click',e=>{const p=e.target.closest('[data-pill]');if(p)setIdx(+p.dataset.pill,true)});
+  paint();
+
+  /* ----- geometry ----- */
+  const Y0=-20,TIP=160,CEN=82;   /* pivot sits at (50vw, -20px) */
+  let W=innerWidth,H=innerHeight,S=1,L=600;
+  const cord=['hc0','hc1','hc2'].map(g),guide=g('hguide'),bg=g('hbg'),sh=g('hsh'),pl=g('hpl');
+  function fitHead(){   /* one font size for every headline so both layers stay perfectly aligned */
+    const c=document.createElement('canvas').getContext('2d');c.font='700 100px "Space Grotesk"';
+    const em=Math.max(...[...TXT.p,...TXT.s].map(t=>c.measureText(t).width-0.03*100*t.length))/100;
+    root.style.setProperty('--hs',Math.max(26,Math.min(W*.9/em,H*.17,150))+'px')}
+  function size(){
+    W=innerWidth;H=innerHeight;S=clamp(H/900,.7,1.1);L=.86*H-Y0-TIP*S;
+    pl.setAttribute('transform','translate('+W/2+',0)');
+    bob.style.width=112*S+'px';bob.style.height=170*S+'px';bob.style.margin=(-85*S)+'px 0 0 '+(-56*S)+'px';fitHead()}
+  function render(a){
+    const sn=Math.sin(a),cs=Math.cos(a),tn=Math.tan(a),x0=W/2,x1=x0+L*sn,y1=Y0+L*cs,deg=-a*180/Math.PI;
+    cord.forEach(l=>{l.setAttribute('x1',x0);l.setAttribute('y1',Y0);l.setAttribute('x2',x1);l.setAttribute('y2',y1)});
+    guide.setAttribute('x1',x1+TIP*S*sn);guide.setAttribute('y1',y1+TIP*S*cs);guide.setAttribute('x2',x0+(H-Y0)*tn);guide.setAttribute('y2',H);
+    bg.setAttribute('transform','translate('+x1+' '+y1+') rotate('+deg+') scale('+S+')');
+    sh.setAttribute('transform','translate('+x0+' '+Y0+') rotate('+deg+')');
+    bob.style.transform='translate('+(x1+CEN*S*sn)+'px,'+(y1+CEN*S*cs)+'px) rotate('+deg+'deg)';
+    /* exact line through pivot and bob, clipped to the bottom edge: the top (solution) layer shows right of the string */
+    ls.style.clipPath='polygon('+(x0-Y0*tn)+'px 0px,'+W+'px 0px,'+W+'px '+H+'px,'+(x0+(H-Y0)*tn)+'px '+H+'px)'}
+
+  /* ----- pendulum: idle harmonic sweep + draggable physics that damps back into it ----- */
+  const A=.95,OM=2*Math.PI/7,PH0=.75*Math.PI,K=4,C=.9;   /* K = g/L, C = damping */
+  let tStart=tNow(),th=0,thp=0,omp=0,b=1,drag=false,vel=0,prevTh=0,lastCyc=0,last=tNow();
+  const idle=t=>reduce?.22:A*Math.sin(OM*(t-tStart)+PH0),cycOf=t=>Math.floor((OM*(t-tStart)+PH0-Math.PI/2)/(2*Math.PI));
+  function tick(){
+    const now=tNow(),dt=clamp(now-last,.001,.05);last=now;
+    if(!root.classList.contains('hidden')){
+      if(drag){vel=.7*vel+.3*(th-prevTh)/dt;prevTh=th}
+      else if(b<1){omp+=(-K*Math.sin(thp)-C*omp)*dt;thp+=omp*dt;if(Math.abs(thp)>1.2){thp=Math.sign(thp)*1.2;omp*=-.5}b=Math.min(1,b+dt/2.4);const e=b*b*(3-2*b);th=(1-e)*thp+e*idle(now)}
+      else th=idle(now);
+      if(!reduce){const c=cycOf(now);if(c!==lastCyc){lastCyc=c;if(skip)skip=false;else if(!document.hidden)setIdx((idx+1)%3)}}   /* headlines advance at the right-hand extreme */
+      render(th)}
+    requestAnimationFrame(tick)}
+  const release=open=>{drag=false;bob.classList.remove('dg');thp=th;omp=clamp(vel,-9,9);b=0;vel=0;if(open&&window.openAuth)openAuth(false)};
+  let sx=0,sy=0,st=0,moved=false;
+  bob.addEventListener('pointerdown',e=>{e.preventDefault();bob.setPointerCapture(e.pointerId);drag=true;bob.classList.add('dg');sx=e.clientX;sy=e.clientY;st=performance.now();moved=false;vel=0;prevTh=th});
+  bob.addEventListener('pointermove',e=>{if(!drag)return;th=clamp(Math.atan2(e.clientX-W/2,e.clientY-Y0),-1.2,1.2);if(Math.hypot(e.clientX-sx,e.clientY-sy)>6)moved=true});
+  bob.addEventListener('pointerup',()=>{if(drag)release(!moved&&performance.now()-st<400)});
+  bob.addEventListener('pointercancel',()=>{if(drag)release(false)});
+  bob.addEventListener('keydown',e=>{
+    if(e.key=='ArrowLeft'||e.key=='ArrowRight'){e.preventDefault();thp=th;omp=(e.key=='ArrowLeft'?-1:1)*3.2;b=0}
+    else if(e.key=='Enter'||e.key==' '){e.preventDefault();if(window.openAuth)openAuth(false)}});
+
+  window.heroShow=function(){root.classList.remove('hidden');size();tStart=tNow();lastCyc=cycOf(tStart);th=idle(tStart);b=1;drag=false;render(th)};
+  window.heroHide=function(){root.classList.add('hidden')};
+  addEventListener('resize',()=>{if(!root.classList.contains('hidden')){size();render(th)}});
+  if(document.fonts&&document.fonts.load)document.fonts.load('700 100px "Space Grotesk"').then(()=>{if(!root.classList.contains('hidden'))fitHead()});
+  requestAnimationFrame(tick);
+})();
+</script>
+
+<script>
 let tok=localStorage.tok||'',pid=localStorage.pid||'',user=null,tab='expenses',reg=false;
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const today=()=>new Date().toISOString().slice(0,10),inr=n=>'₹'+Number(n).toLocaleString('en-IN');
@@ -199,10 +387,20 @@ async function openFile(p){const r=await fetch('/api'+p,{headers:{Authorization:
   if(!r.ok)return alert('Could not open file');window.open(URL.createObjectURL(await r.blob()))}
 function logout(){localStorage.removeItem('tok');tok='';start()}
 
-function showAuth(){$('#app').classList.add('hidden');$('#auth').classList.remove('hidden');
-  document.querySelectorAll('.reg').forEach(e=>e.style.display=reg?'':'none');
-  $('#abtn').textContent=reg?'Create account':'Log in';$('#swap').textContent=reg?'Have an account? Log in':'New here? Create account'}
-$('#swap').onclick=()=>{reg=!reg;showAuth()};
+function authForm(){document.querySelectorAll('.reg').forEach(e=>e.style.display=reg?'':'none');
+  $('#abtn').textContent=reg?'Create account':'Log in';$('#swap').textContent=reg?'Have an account? Log in':'New here? Create account';
+  document.querySelectorAll('#atabs button').forEach(b=>b.classList.toggle('on',(b.dataset.r=='1')==reg));$('#aerr').textContent=''}
+function openAuth(r){if(r!=null)reg=r;authForm();const a=$('#auth');a.classList.remove('hidden');
+  requestAnimationFrame(()=>a.classList.add('on'));setTimeout(()=>a.querySelector('input[name=email]').focus(),260)}
+function closeAuth(now){const a=$('#auth');a.classList.remove('on');
+  if(now)a.classList.add('hidden');else setTimeout(()=>{if(!a.classList.contains('on'))a.classList.add('hidden')},260)}
+function showAuth(){$('#app').classList.add('hidden');closeAuth(true);heroShow();authForm()}
+$('#swap').onclick=()=>{reg=!reg;authForm()};
+document.querySelectorAll('#atabs button').forEach(b=>b.onclick=()=>{reg=b.dataset.r=='1';authForm()});
+document.querySelectorAll('[data-auth]').forEach(b=>b.onclick=()=>openAuth(false));
+$('#aclose').onclick=()=>closeAuth();
+$('#auth').onclick=e=>{if(e.target==$('#auth'))closeAuth()};
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#auth').classList.contains('hidden'))closeAuth()});
 $('#af').onsubmit=async e=>{e.preventDefault();$('#aerr').textContent='';
   const d=Object.fromEntries(new FormData(e.target));
   try{const r=await api(reg?'/register':'/login',{method:'POST',json:d});tok=r.token;localStorage.tok=tok;triggerConfetti();start()}
@@ -217,7 +415,7 @@ async function start(){
     if(!ps.some(p=>p.id==pid)){pid=String(ps[0].id);localStorage.pid=pid}
     user=await api('/me')}catch{return showAuth()}
   if(tab=='team'&&user.role!='admin')tab='expenses';
-  $('#auth').classList.add('hidden');$('#app').classList.remove('hidden');
+  closeAuth(true);heroHide();$('#app').classList.remove('hidden');
   $('#psw').innerHTML=ps.map(p=>`<option value="${p.id}" ${p.id==pid?'selected':''}>${esc(p.name)}</option>`).join('')+'<option value="new">＋ New project…</option>';
   $('#psw').onchange=async e=>{const v=e.target.value;
     if(v=='new'){const n=prompt('New project name');
