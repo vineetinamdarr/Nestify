@@ -259,7 +259,8 @@
     #auth .b{background:#F59E0B!important;color:#0F172A!important;font-weight:700}
     #auth .b:hover{background:#FBBF24!important}
     #auth #swap{color:#FBBF24!important}
-    #aerr{color:#fda4af!important}
+    #aerr,#rerr{color:#fda4af!important}
+    #aerr.ok{color:#6ee7b7!important}
     #atabs button{padding:.55rem .5rem;border-radius:.6rem;color:#94a3b8;transition:background .2s,color .2s}
     #atabs button.on{background:#F59E0B;color:#0F172A}
   </style>
@@ -322,7 +323,7 @@
         <input class="i" name="email" type="email" placeholder="name@example.com" required>
       </div>
       <div>
-        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Password</label>
+        <div class="flex items-center justify-between"><label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Password</label><button type="button" id="fgot" class="mb-1 text-xs font-semibold text-amber-400 hover:text-amber-300 transition">Forgot password?</button></div>
         <input class="i" name="password" type="password" placeholder="•••••••• (min 6 chars)" required>
       </div>
       <div class="reg space-y-4">
@@ -338,6 +339,25 @@
       <p id="aerr" class="text-rose-600 text-xs font-medium min-h-[1rem]"></p>
       <button class="b w-full" id="abtn">Log in</button>
       <button type="button" id="swap" class="text-sm font-semibold text-amber-700 hover:text-amber-800 w-full pt-1 transition">New here? Create account</button>
+    </form>
+    <form id="rf" class="hidden bg-white border border-slate-200/90 rounded-2xl p-6 space-y-4 anim-card" autocomplete="off">
+      <button type="button" id="rback" class="text-xs font-semibold text-amber-400 hover:text-amber-300 transition">← Back to Sign In</button>
+      <div><h2 class="text-lg font-bold text-white">Reset password</h2><p class="text-xs text-slate-400 mt-1">We'll email you a 6-digit code that expires in 10 minutes.</p></div>
+      <div id="rs1" class="space-y-4">
+        <div><label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">Email Address</label>
+          <input class="i" name="email" type="email" placeholder="name@example.com" required></div>
+        <button type="submit" class="b w-full" id="rsend">Send 6-Digit OTP</button>
+      </div>
+      <div id="rs2" class="hidden space-y-4">
+        <div id="rbanner" class="rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-3 py-2 text-xs font-medium text-emerald-300"></div>
+        <div><label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">6-Digit OTP Code</label>
+          <input class="i text-center text-xl font-bold tracking-[.5em]" name="otp" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="••••••"></div>
+        <div><label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-1">New Password</label>
+          <input class="i" name="new_password" type="password" minlength="6" autocomplete="new-password" placeholder="•••••••• (min 6 chars)"></div>
+        <button type="submit" class="b w-full" id="rreset">Reset Password</button>
+        <div class="flex justify-between text-xs"><button type="button" id="rresend" class="font-semibold text-amber-400 hover:text-amber-300">Resend code</button><button type="button" id="rchange" class="text-slate-400 hover:text-slate-200">Use a different email</button></div>
+      </div>
+      <p id="rerr" class="text-xs font-medium min-h-[1rem]"></p>
     </form>
   </div></div>
 
@@ -477,8 +497,8 @@ function logout(){localStorage.removeItem('tok');tok='';start()}
 
 function authForm(){document.querySelectorAll('.reg').forEach(e=>e.style.display=reg?'':'none');
   $('#abtn').textContent=reg?'Create account':'Log in';$('#swap').textContent=reg?'Have an account? Log in':'New here? Create account';
-  document.querySelectorAll('#atabs button').forEach(b=>b.classList.toggle('on',(b.dataset.r=='1')==reg));$('#aerr').textContent=''}
-function openAuth(r){if(r!=null)reg=r;authForm();const a=$('#auth');a.classList.remove('hidden');
+  document.querySelectorAll('#atabs button').forEach(b=>b.classList.toggle('on',(b.dataset.r=='1')==reg));$('#aerr').textContent='';$('#aerr').classList.remove('ok');$('#fgot').style.display=reg?'none':''}
+function openAuth(r){resetMode(false);if(r!=null)reg=r;authForm();const a=$('#auth');a.classList.remove('hidden');
   requestAnimationFrame(()=>a.classList.add('on'));setTimeout(()=>a.querySelector('input[name=email]').focus(),260)}
 function closeAuth(now){const a=$('#auth');a.classList.remove('on');
   if(now)a.classList.add('hidden');else setTimeout(()=>{if(!a.classList.contains('on'))a.classList.add('hidden')},260)}
@@ -489,10 +509,43 @@ document.querySelectorAll('[data-auth]').forEach(b=>b.onclick=()=>openAuth(false
 $('#aclose').onclick=()=>closeAuth();
 $('#auth').onclick=e=>{if(e.target==$('#auth'))closeAuth()};
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('#auth').classList.contains('hidden'))closeAuth()});
-$('#af').onsubmit=async e=>{e.preventDefault();$('#aerr').textContent='';
+$('#af').onsubmit=async e=>{e.preventDefault();$('#aerr').textContent='';$('#aerr').classList.remove('ok');
   const d=Object.fromEntries(new FormData(e.target));
   try{const r=await api(reg?'/register':'/login',{method:'POST',json:d});tok=r.token;localStorage.tok=tok;triggerConfetti();start()}
   catch(x){$('#aerr').textContent=x.message}};
+/* ---------- forgot password: 6-digit email OTP, inside the #auth overlay ---------- */
+let rstEmail='';
+function resetMode(on){
+  $('#af').classList.toggle('hidden',on);$('#atabs').classList.toggle('hidden',on);$('#rf').classList.toggle('hidden',!on);
+  if(on){$('#rs1').classList.remove('hidden');$('#rs2').classList.add('hidden');$('#rerr').textContent='';
+    const e=$('#af [name=email]').value.trim();if(e)$('#rf [name=email]').value=e;setTimeout(()=>$('#rf [name=email]').focus(),60)}}
+const rbusy=(b,on,t)=>{b.disabled=on;b.textContent=t};
+async function sendOtp(btn,label){
+  const email=$('#rf [name=email]').value.trim().toLowerCase();$('#rerr').textContent='';
+  if(!email)return;rbusy(btn,true,'Sending...');
+  try{await api('/forgot-password',{method:'POST',json:{email}});rstEmail=email;
+    $('#rbanner').textContent='OTP sent to '+email+'. Check Inbox or Spam.';
+    $('#rs1').classList.add('hidden');$('#rs2').classList.remove('hidden');setTimeout(()=>$('#rf [name=otp]').focus(),60)}
+  catch(x){$('#rerr').textContent=x.message}
+  rbusy(btn,false,label)}
+async function doReset(){
+  const otp=$('#rf [name=otp]').value.replace(/\D/g,''),pw=$('#rf [name=new_password]').value,btn=$('#rreset');$('#rerr').textContent='';
+  if(otp.length!=6){$('#rerr').textContent='Enter the 6-digit code from your email.';return}
+  if(pw.length<6){$('#rerr').textContent='New password must be at least 6 characters.';return}
+  rbusy(btn,true,'Resetting...');
+  try{await api('/reset-password',{method:'POST',json:{email:rstEmail,otp,new_password:pw}});
+    triggerConfetti();reg=false;resetMode(false);authForm();$('#rf').reset();
+    $('#af [name=email]').value=rstEmail;$('#af [name=password]').value='';
+    const m=$('#aerr');m.textContent='Password updated! You can now log in.';m.classList.add('ok');
+    setTimeout(()=>$('#af [name=password]').focus(),60)}
+  catch(x){$('#rerr').textContent=x.message}
+  rbusy(btn,false,'Reset Password')}
+$('#fgot').onclick=()=>resetMode(true);
+$('#rback').onclick=()=>resetMode(false);
+$('#rchange').onclick=()=>{$('#rs2').classList.add('hidden');$('#rs1').classList.remove('hidden');$('#rerr').textContent='';$('#rf [name=email]').focus()};
+$('#rresend').onclick=()=>sendOtp($('#rresend'),'Resend code');
+$('#rf [name=otp]').oninput=e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,6)};
+$('#rf').onsubmit=e=>{e.preventDefault();if($('#rs2').classList.contains('hidden'))sendOtp($('#rsend'),'Send 6-Digit OTP');else doReset()};
 $('#out').onclick=logout;
 $('#nick').onclick=async()=>{const n=prompt('Your nickname in this project',user.nickname);if(n&&n.trim()){await api('/me',{method:'PATCH',json:{nickname:n}});start()}};
 

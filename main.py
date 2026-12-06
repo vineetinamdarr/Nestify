@@ -1,4 +1,4 @@
-import os, re, zipfile, uuid, csv, io, hmac, hashlib, secrets, datetime as dt
+import os, re, zipfile, uuid, csv, io, hmac, hashlib, secrets, json, time, urllib.request, urllib.error, datetime as dt
 from typing import Optional, List
 import jwt
 from fastapi import FastAPI, Depends, HTTPException, UploadFile, File, Form, Header
@@ -160,6 +160,81 @@ def login(b: Login, db=Depends(get_db)):
     u = db.query(User).filter_by(email=b.email.strip().lower()).first()
     if not u or not check_pw(b.password, u.pw): raise HTTPException(400, "Wrong email or password")
     return {"token": token(u), "user": uprofile(u)}
+
+# ---------- password reset by 6-digit email OTP (Brevo HTTPS API, standard library only) ----------
+BREVO_API_KEY = os.getenv("BREVO_API_KEY")
+SENDER_EMAIL = os.getenv("SENDER_EMAIL")   # must be a verified sender in your Brevo account
+OTP_TTL, OTP_MAX_TRIES, OTP_COOLDOWN = 600, 5, 60
+OTPS = {}       # email -> {"code": "123456", "expires_at": ts, "attempts": 0}   (in memory, single process)
+LAST_REQ = {}   # email -> last request time; throttles OTP emails whether or not the account exists
+
+def otp_cleanup():
+    now = time.time()
+    for k in [k for k, v in OTPS.items() if v["expires_at"] < now]: OTPS.pop(k, None)
+    for k in [k for k, t in LAST_REQ.items() if now - t > OTP_COOLDOWN]: LAST_REQ.pop(k, None)
+
+def send_otp_email(to_email, code):
+    if not BREVO_API_KEY or not SENDER_EMAIL:
+        raise HTTPException(500, "Email service is not configured. Set BREVO_API_KEY and SENDER_EMAIL on the server.")
+    html = f"""<div style="background:#0F172A;padding:32px 16px;font-family:Arial,Helvetica,sans-serif">
+  <div style="max-width:420px;margin:0 auto;background:#111C33;border:1px solid #334155;border-radius:16px;padding:28px;text-align:center">
+    <div style="color:#F59E0B;font-size:12px;letter-spacing:3px;font-weight:700">NESTIFY SITE LEDGER</div>
+    <h2 style="color:#F8FAFC;margin:14px 0 6px;font-size:22px">Reset your password</h2>
+    <p style="color:#94A3B8;font-size:14px;line-height:1.5;margin:0 0 20px">Enter this code in Nestify to choose a new password. It expires in <b style="color:#FBBF24">10 minutes</b>.</p>
+    <div style="font-size:36px;letter-spacing:10px;font-weight:700;color:#0F172A;background:#F59E0B;background-image:linear-gradient(135deg,#F59E0B,#FBBF24);border-radius:12px;padding:14px 0 14px 10px">{code}</div>
+    <p style="color:#64748B;font-size:12px;margin:20px 0 0">If you didn't request this, you can safely ignore this email.</p>
+  </div></div>"""
+    payload = {"sender": {"name": "Nestify Site Ledger", "email": SENDER_EMAIL}, "to": [{"email": to_email}],
+               "subject": "Your Nestify Password Reset Code", "htmlContent": html}
+    req = urllib.request.Request("https://api.brevo.com/v3/smtp/email", data=json.dumps(payload).encode(), method="POST",
+                                 headers={"api-key": BREVO_API_KEY, "Content-Type": "application/json", "accept": "application/json", "User-Agent": "Nestify/1.0"})
+    try:
+        with urllib.request.urlopen(req, timeout=10) as r: r.read()
+    except urllib.error.HTTPError as e:
+        print("Brevo error", e.code, e.read()[:300])
+        raise HTTPException(500, f"The email provider rejected the request (HTTP {e.code}). Check BREVO_API_KEY and that SENDER_EMAIL is a verified sender.")
+    except Exception:
+        raise HTTPException(500, "Could not reach the email provider. Please try again in a moment.")
+
+class ForgotIn(BaseModel):
+    email: str
+class ResetIn(BaseModel):
+    email: str; otp: str; new_password: str
+
+@app.post("/api/forgot-password")
+def forgot_password(b: ForgotIn, db=Depends(get_db)):
+    email = b.email.strip().lower(); otp_cleanup()
+    if email in LAST_REQ: raise HTTPException(429, "Please wait a minute before requesting another code.")
+    LAST_REQ[email] = time.time()
+    msg = {"ok": True, "message": "If an account exists, an OTP has been sent."}
+    if not db.query(User).filter_by(email=email).first(): return msg   # same answer either way, so emails can't be probed
+    OTPS[email] = {"code": f"{secrets.randbelow(1000000):06d}", "expires_at": time.time() + OTP_TTL, "attempts": 0}
+    try:
+        send_otp_email(email, OTPS[email]["code"])
+    except HTTPException:
+        OTPS.pop(email, None); LAST_REQ.pop(email, None); raise   # let the user retry straight away
+    return msg
+
+@app.post("/api/reset-password")
+def reset_password(b: ResetIn, db=Depends(get_db)):
+    email = b.email.strip().lower()
+    if len(b.new_password) < 6: raise HTTPException(400, "Password must be at least 6 characters")
+    otp_cleanup(); rec = OTPS.get(email)
+    if not rec: raise HTTPException(400, "This code has expired or was never requested. Please request a new one.")
+    if time.time() > rec["expires_at"]:
+        OTPS.pop(email, None); raise HTTPException(400, "This code has expired. Please request a new one.")
+    if rec["attempts"] >= OTP_MAX_TRIES:
+        OTPS.pop(email, None); raise HTTPException(400, "Too many wrong attempts. Please request a new code.")
+    if not hmac.compare_digest(rec["code"].encode(), b.otp.strip().encode()):
+        rec["attempts"] += 1
+        if rec["attempts"] >= OTP_MAX_TRIES:
+            OTPS.pop(email, None); raise HTTPException(400, "Too many wrong attempts. Please request a new code.")
+        raise HTTPException(400, "Invalid OTP")
+    u = db.query(User).filter_by(email=email).first()
+    if not u:
+        OTPS.pop(email, None); raise HTTPException(400, "Invalid OTP")
+    u.pw = hash_pw(b.new_password); db.commit(); OTPS.pop(email, None)
+    return {"ok": True}
 
 @app.get("/api/projects")
 def my_projects(u=Depends(auth_user), db=Depends(get_db)):
