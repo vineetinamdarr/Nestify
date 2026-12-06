@@ -148,6 +148,105 @@
     #hbob:focus-visible{box-shadow:0 0 0 3px #F59E0B}
     @media (max-aspect-ratio:1/1){.hp{order:3;width:100%;justify-content:center}}
     @media (prefers-reduced-motion:reduce){.hh,.hsign,.hcta{transition:none}}
+
+    /* ================= NESTIFY COMMAND CENTER: luxury dark-glass app (hero and #auth untouched) ================= */
+    body{background-color:#0F172A;background-image:radial-gradient(900px 600px at 100% 0,rgba(59,130,246,.16),transparent 60%),radial-gradient(800px 600px at 0 100%,rgba(245,158,11,.09),transparent 60%),linear-gradient(rgba(148,163,184,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.07) 1px,transparent 1px),linear-gradient(rgba(148,163,184,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.13) 1px,transparent 1px);background-size:auto,auto,56px 56px,56px 56px,280px 280px,280px 280px;background-attachment:fixed}
+    body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.07;filter:invert(1);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+    #app{position:relative;z-index:1;font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#E2E8F0}
+    #app h3,#app h4,.amt,.kv{font-family:'Space Grotesk',Inter,sans-serif}
+    #app input[type=checkbox]{accent-color:#F59E0B}
+    .anim-card{animation-fill-mode:backwards!important}
+    /* frosted obsidian glass */
+    .gl{background:rgba(15,23,42,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.09);border-radius:1rem;box-shadow:inset 0 1px 0 0 rgba(255,255,255,.12),0 20px 50px -15px rgba(0,0,0,.6);transition:border-color .35s cubic-bezier(.16,1,.3,1),transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s}
+    .gl:hover{border-color:rgba(245,158,11,.35);transform:translateY(-2px)}
+    .gl.nh:hover{transform:none;border-color:rgba(255,255,255,.09)}
+    form.anim-modal.bg-white{background:rgba(15,23,42,.95);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 30px 80px -20px rgba(0,0,0,.8)}
+    :is(#app,form.anim-modal) .text-slate-900{color:#F8FAFC}
+    :is(#app,form.anim-modal) .text-slate-800{color:#F8FAFC}
+    :is(#app,form.anim-modal) .text-slate-700{color:#E2E8F0}
+    :is(#app,form.anim-modal) .text-slate-600{color:#CBD5E1}
+    :is(#app,form.anim-modal) .text-slate-500{color:#94A3B8}
+    :is(#app,form.anim-modal) .text-slate-400{color:#64748B}
+    :is(#app,form.anim-modal) .text-amber-900{color:#FBBF24}
+    :is(#app,form.anim-modal) .text-amber-800{color:#FBBF24}
+    :is(#app,form.anim-modal) .text-amber-700{color:#FBBF24}
+    :is(#app,form.anim-modal) .text-amber-600{color:#F59E0B}
+    :is(#app,form.anim-modal) .text-indigo-700{color:#A5B4FC}
+    :is(#app,form.anim-modal) .text-rose-600{color:#FB7185}
+    :is(#app,form.anim-modal) .bg-white{background:rgba(15,23,42,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+    :is(#app,form.anim-modal) .bg-slate-100{background:rgba(255,255,255,.07)}
+    :is(#app,form.anim-modal) .bg-slate-50{background:rgba(255,255,255,.04)}
+    :is(#app,form.anim-modal) .bg-amber-50{background:rgba(245,158,11,.12)}
+    :is(#app,form.anim-modal) .bg-amber-100{background:rgba(245,158,11,.18)}
+    :is(#app,form.anim-modal) .bg-indigo-50{background:rgba(99,102,241,.16)}
+    :is(#app,form.anim-modal) .bg-rose-50\/70{background:rgba(244,63,94,.13)}
+    :is(#app,form.anim-modal) .bg-amber-50\/50{background:rgba(245,158,11,.1)}
+    :is(#app,form.anim-modal) .border-slate-100{border-color:rgba(255,255,255,.09)}
+    :is(#app,form.anim-modal) .border-slate-200{border-color:rgba(255,255,255,.12)}
+    :is(#app,form.anim-modal) .border-slate-200\/90{border-color:rgba(255,255,255,.09)}
+    :is(#app,form.anim-modal) .border-amber-100{border-color:rgba(245,158,11,.3)}
+    :is(#app,form.anim-modal) .border-amber-200\/50{border-color:rgba(245,158,11,.3)}
+    :is(#app,form.anim-modal) .border-amber-200\/60{border-color:rgba(245,158,11,.3)}
+    :is(#app,form.anim-modal) .border-rose-100{border-color:rgba(244,63,94,.35)}
+    :is(#app,form.anim-modal) .border-indigo-100{border-color:rgba(99,102,241,.3)}
+    :is(#app,form.anim-modal) .hover\:text-slate-900:hover{color:#F8FAFC}
+    :is(#app,form.anim-modal) .hover\:text-amber-700:hover{color:#FBBF24}
+    :is(#app,form.anim-modal) .hover\:text-amber-800:hover{color:#FBBF24}
+    :is(#app,form.anim-modal) .hover\:text-rose-600:hover{color:#FB7185}
+    :is(#app,form.anim-modal) .hover\:text-slate-600:hover{color:#E2E8F0}
+    :is(#app,form.anim-modal) .hover\:bg-slate-50:hover{background:rgba(255,255,255,.07)}
+    :is(#app,form.anim-modal) .hover\:bg-slate-100:hover{background:rgba(255,255,255,.09)}
+    :is(#app,form.anim-modal) .hover\:bg-amber-100:hover{background:rgba(245,158,11,.22)}
+    /* recessed glass inputs */
+    :is(#app,form.anim-modal) .i{background:rgba(2,6,23,.55);border:1px solid rgba(255,255,255,.12);color:#F8FAFC;color-scheme:dark}
+    :is(#app,form.anim-modal) .i::placeholder{color:#64748B}
+    :is(#app,form.anim-modal) .i:focus{border-color:#F59E0B;box-shadow:0 0 0 4px rgba(245,158,11,.18);transform:none}
+    :is(#app,form.anim-modal) .i option{background:#0F172A;color:#F8FAFC}
+    :is(#app,form.anim-modal) .file\:bg-amber-50::file-selector-button{background:rgba(245,158,11,.16);color:#FBBF24}
+    /* molten amber glass primary button with diagonal sheen */
+    :is(#app,form.anim-modal) .b{position:relative;overflow:hidden;background:linear-gradient(135deg,#F59E0B 0%,#D97706 100%);color:#0F172A;font-weight:700;border:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 26px -8px rgba(245,158,11,.55);transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s}
+    :is(#app,form.anim-modal) .b::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.6),transparent);transform:skewX(-20deg);transition:left .7s cubic-bezier(.16,1,.3,1);pointer-events:none}
+    :is(#app,form.anim-modal) .b:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 14px 32px -8px rgba(245,158,11,.7)}
+    :is(#app,form.anim-modal) .b:hover::after{left:140%}
+    /* frosted secondary glass */
+    .b2,form.anim-modal #mx2{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.55rem .95rem;border-radius:.75rem;font-size:.78rem;font-weight:600;color:#E2E8F0;background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);cursor:pointer;transition:border-color .25s,box-shadow .25s,color .25s,background .25s}
+    .b2:hover,form.anim-modal #mx2:hover{border-color:rgba(245,158,11,.55);box-shadow:0 0 0 3px rgba(245,158,11,.12);color:#FBBF24;background:rgba(255,255,255,.07)}
+    .emb{width:2.5rem;height:2.5rem;border-radius:.8rem;display:grid;place-items:center;color:#0F172A;background:linear-gradient(135deg,#F59E0B,#B45309);box-shadow:0 0 24px -4px rgba(245,158,11,.6),inset 0 1px 0 rgba(255,255,255,.4)}
+    .psw{appearance:none;-webkit-appearance:none;max-width:56vw;padding:.28rem 1.7rem .28rem .8rem;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%2394A3B8' stroke-width='2'%3E%3Cpath d='m2 4 4 4 4-4'/%3E%3C/svg%3E") no-repeat right .6rem center;color:#F8FAFC;font:700 .95rem 'Space Grotesk',sans-serif;cursor:pointer;outline:none;text-overflow:ellipsis;transition:border-color .25s,box-shadow .25s}
+    .psw:hover,.psw:focus{border-color:rgba(245,158,11,.5);box-shadow:0 0 0 3px rgba(245,158,11,.12)}
+    .psw option{background:#0F172A;color:#F8FAFC}
+    /* tabs: glass segmented control with a sliding amber pill */
+    #tabsw{background:rgba(2,6,23,.6);border:1px solid rgba(255,255,255,.08);border-radius:1rem;padding:.3rem}
+    #tabs>div{position:relative;display:inline-flex;min-width:100%;gap:2px}
+    #pill{position:absolute;top:0;bottom:0;left:0;border-radius:.75rem;background:rgba(245,158,11,.16);border:1px solid rgba(245,158,11,.45);box-shadow:0 0 24px -6px rgba(245,158,11,.5),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .38s cubic-bezier(.16,1,.3,1),width .38s cubic-bezier(.16,1,.3,1)}
+    .tb{position:relative;z-index:1;display:flex;flex:1;align-items:center;justify-content:center;gap:.5rem;padding:.6rem 1rem;border-radius:.75rem;font-size:.85rem;font-weight:600;white-space:nowrap;color:#94A3B8;transition:color .25s}
+    .tb:hover{color:#E2E8F0} .tb.on{color:#FBBF24}
+    /* KPI command strip */
+    .kp{position:relative;overflow:hidden;padding:1rem 1.15rem}
+    .kp::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#E2E8F0,#94A3B8,transparent)}
+    .kp.am::before{background:linear-gradient(90deg,transparent,#FBBF24,#D97706,transparent)}
+    .kp.em::before{background:linear-gradient(90deg,transparent,#6EE7B7,#10B981,transparent)}
+    .klb{font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#94A3B8}
+    .kv{font-weight:700;font-size:clamp(22px,2.6vw,32px);line-height:1.1;letter-spacing:-.02em;color:#F8FAFC}
+    .kp.am .kv{color:#FBBF24} .kp.em .kv{color:#6EE7B7}
+    .eyeb{padding:.35rem;border-radius:.6rem;color:#94A3B8;transition:color .2s,background .2s} .eyeb:hover{color:#FBBF24;background:rgba(255,255,255,.06)}
+    /* ledger rows, pills, hover-revealed actions */
+    .pl{display:inline-flex;align-items:center;gap:.25rem;padding:.15rem .6rem;border-radius:999px;font-size:.72rem;font-weight:500;background:rgba(255,255,255,.07);color:#CBD5E1;border:1px solid rgba(255,255,255,.08)}
+    .pl.am{background:rgba(245,158,11,.12);color:#FBBF24;border-color:rgba(245,158,11,.3)}
+    .pl.ind{background:rgba(99,102,241,.16);color:#C7D2FE;border-color:rgba(99,102,241,.3)}
+    .amt{font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+    .rule{border-top:1px solid rgba(255,255,255,.08)}
+    .acts{display:flex;flex-wrap:wrap;gap:.4rem;opacity:0;transform:translateY(3px);transition:opacity .25s,transform .25s}
+    .row:hover .acts,.row:focus-within .acts{opacity:1;transform:none}
+    @media (hover:none){.acts{opacity:1;transform:none}}
+    .ab{padding:.25rem .65rem;border-radius:.6rem;font-size:.72rem;font-weight:600;color:#CBD5E1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:border-color .2s,color .2s}
+    .ab:hover{border-color:rgba(245,158,11,.5);color:#FBBF24} .ab.dl:hover{border-color:rgba(244,63,94,.5);color:#FB7185}
+    .mp{padding:.5rem .95rem;border-radius:999px;font-size:.78rem;font-weight:600;color:#CBD5E1;background:rgba(255,255,255,.05);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.12);transition:all .25s cubic-bezier(.16,1,.3,1)}
+    .mp:hover{border-color:rgba(245,158,11,.5)}
+    .mp.on{background:rgba(245,158,11,.16);border-color:rgba(245,158,11,.55);color:#FBBF24;box-shadow:0 0 18px -6px rgba(245,158,11,.5)}
+    .chipq{padding:.22rem .65rem;border-radius:999px;font-size:.72rem;font-weight:500;color:#94A3B8;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.22);transition:all .2s}
+    .chipq:hover{color:#FBBF24;border-color:rgba(245,158,11,.55);background:rgba(245,158,11,.08)}
+    .from-slate-100{background-image:linear-gradient(135deg,#334155,#1e293b)!important}
     /* sign-in / create-account overlay: glassmorphic slate with amber focus rings */
     .auth-ov{background:rgba(15,23,42,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;transition:opacity .25s ease}
     .auth-ov.on{opacity:1}
@@ -165,7 +264,7 @@
     #atabs button.on{background:#F59E0B;color:#0F172A}
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col font-sans selection:bg-amber-100 selection:text-amber-900">
+<body class="text-slate-100 antialiased min-h-screen flex flex-col font-sans selection:bg-amber-100 selection:text-amber-900">
 
   <!-- LANDING HERO "Swayline" (shown before login) -->
   <section id="hero" class="hidden" aria-label="Nestify, construction ledger and site command">
@@ -242,39 +341,28 @@
     </form>
   </div></div>
 
-  <!-- MAIN APP CONTAINER -->
-  <div id="app" class="w-full max-w-3xl mx-auto p-4 sm:p-6 hidden flex-1 flex flex-col">
-    <!-- Top Header -->
-    <header class="flex justify-between items-center bg-white border border-slate-200/90 px-4 py-3 rounded-2xl shadow-sm mb-4 transition-all duration-300">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-600 to-amber-500 text-white flex items-center justify-center font-bold shadow-md shadow-amber-600/20 hover:scale-105 transition-transform">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
-        </div>
-        <div>
+  <!-- MAIN APP CONTAINER: luxury dark-glass command center -->
+  <div id="app" class="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-16 hidden flex-1 flex flex-col">
+    <header class="gl nh sticky top-3 z-30 flex items-center justify-between gap-3 px-3 sm:px-4 py-2.5 mt-3 mb-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="emb shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.2V20h13V10.2"/><path d="M2 20h20"/></svg></div>
+        <div class="min-w-0">
           <div class="flex items-center gap-1.5">
-            <span class="text-[10px] font-bold tracking-widest uppercase text-amber-700">Project</span>
-            <span class="text-slate-300">·</span>
-            <button id="nick" class="text-xs font-medium text-slate-500 hover:text-amber-700 transition flex items-center gap-1" title="Click to rename your nickname in this project"></button>
+            <span class="text-[10px] font-bold tracking-[.22em] uppercase text-amber-400">Nestify</span><span class="text-slate-600">·</span>
+            <button id="nick" class="text-xs font-medium text-slate-400 hover:text-amber-300 transition truncate max-w-[40vw]" title="Click to rename your nickname in this project"></button>
           </div>
-          <div class="relative">
-            <select id="psw" class="font-bold text-base sm:text-lg text-slate-900 bg-transparent pr-6 cursor-pointer outline-none max-w-[55vw] truncate appearance-none" aria-label="Switch project"></select>
-            <span class="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none text-slate-400 text-xs transition-transform group-hover:translate-y-0">▼</span>
-          </div>
+          <div class="relative mt-0.5"><select id="psw" class="psw" aria-label="Switch project"></select></div>
         </div>
       </div>
-      <button id="out" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl text-slate-600 hover:text-rose-600 hover:bg-rose-50 border border-slate-200 transition-all hover:scale-105 active:scale-95">
-        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
-        <span>Exit</span>
-      </button>
+      <button id="out" class="b2"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg><span>Exit</span></button>
     </header>
-
-    <!-- Navigation Tabs -->
-    <nav class="bg-slate-200/70 p-1.5 rounded-2xl mb-4 shadow-inner">
-      <div id="tabs" class="flex gap-1 overflow-x-auto no-scrollbar scroll-smooth"></div>
-    </nav>
-
-    <!-- Active View Area -->
-    <main id="view" class="space-y-4"></main>
+    <nav id="tabsw" class="mb-4"><div id="tabs" class="overflow-x-auto no-scrollbar scroll-smooth"></div></nav>
+    <section id="kpi" class="hidden grid gap-3 sm:grid-cols-3 mb-5">
+      <div class="gl kp"><div class="flex items-center justify-between"><span class="klb">Total Project Outlay</span><button id="eye" class="eyeb" aria-label="Toggle total visibility"></button></div><div id="ht" class="kv mt-1">₹0</div><div id="kc" class="text-xs text-slate-500 mt-1">&nbsp;</div></div>
+      <div class="gl kp am"><span class="klb">Materials &amp; Site Expenses</span><div id="km" class="kv mt-1">₹0</div><div class="text-xs text-slate-500 mt-1">Vendors, materials &amp; site costs</div></div>
+      <div class="gl kp em"><span class="klb">Labor &amp; Wages</span><div id="kw" class="kv mt-1">₹0</div><div class="text-xs text-slate-500 mt-1">Cumulative wage outlay</div></div>
+    </section>
+    <main id="view"></main>
   </div>
 
 <script>
@@ -433,11 +521,10 @@ async function start(){
   ];
   if(user.role=='admin')tabs.push(['team','Team','<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>']);
   
-  $('#tabs').innerHTML=tabs.map(([k,l,ic])=>`<button data-t="${k}" class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all duration-200 ${k==tab?'bg-white text-slate-900 shadow-sm font-bold scale-[1.02]':'text-slate-600 hover:text-slate-900 hover:bg-slate-300/40'}">${ic}<span>${l}</span></button>`).join('');
-  document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;start()});
+  drawTabs(tabs);
   render()}
 
-const card=h=>`<div class="anim-card bg-white border border-slate-200/90 rounded-2xl shadow-sm p-4 sm:p-5 mb-4 transition-all duration-200 hover:shadow-md hover:border-slate-300">${h}</div>`;
+const card=h=>`<div class="anim-card gl p-4 sm:p-5 mb-4">${h}</div>`;
 const field=(n,ph,t='text',x='')=>`<input class="i" name="${n}" type="${t}" placeholder="${ph}" ${x}>`;
 function wire(id,fn){$(id).onsubmit=async e=>{e.preventDefault();try{await fn(e.target);triggerConfetti();render()}catch(x){alert(x.message)}}}
 
@@ -505,7 +592,7 @@ function waShow(){
     if(!rows.length)return alert('No valid entries selected to save');
     try{const s=await api('/expenses/bulk',{method:'POST',json:rows});
       triggerConfetti();
-      toast(`Imported ${s.saved} new entries, skipped ${s.skipped} duplicates`);waRows=[];$('#wa').innerHTML=''}catch(x){alert(x.message)}}}
+      toast(`Imported ${s.saved} new entries, skipped ${s.skipped} duplicates`);waRows=[];$('#wa').innerHTML='';kpiLoad();refreshFeed()}catch(x){alert(x.message)}}}
 
 let HL=[],LT=0,hideTot=localStorage.hideTotal==='1';
 const money=n=>hideTot?'₹ ••••••':inr(n);
@@ -523,50 +610,54 @@ function toast(msg){
 }
 const dupOf=e=>e.kind=='labor'?e.dup_labor:e.dup_expense;
 
+/* ---------- Command-center helpers: sliding tabs, KPI strip, feed cards ---------- */
+let tabsSig='',KT={expenses:0,labor:0,grand:0,n:0},kShown={t:0,m:0,w:0};
+const EYE_ON='<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>';
+const EYE_OFF='<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/></svg>';
+function placePill(){const b=document.querySelector('#tabs [data-t="'+tab+'"]'),p=$('#pill');if(!b||!p)return;p.style.width=b.offsetWidth+'px';p.style.transform='translateX('+b.offsetLeft+'px)'}
+function drawTabs(tabs){
+  const sig=tabs.map(t=>t[0]).join();
+  if(sig!=tabsSig){tabsSig=sig;
+    $('#tabs').innerHTML='<div><span id="pill"></span>'+tabs.map(([k,l,ic])=>`<button data-t="${k}" class="tb">${ic}<span>${l}</span></button>`).join('')+'</div>';
+    $('#tabs').querySelectorAll('.tb').forEach(b=>b.onclick=()=>{tab=b.dataset.t;start()})}
+  $('#tabs').querySelectorAll('.tb').forEach(b=>b.classList.toggle('on',b.dataset.t==tab));
+  placePill();const a=$('#tabs .tb.on');if(a)a.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}
+addEventListener('resize',placePill);
+function numTo(el,key,to){const from=kShown[key]||0,t0=performance.now();kShown[key]=to;
+  (function step(t){const p=Math.min(1,(t-t0)/650),e=1-Math.pow(1-p,3);el.textContent=inr(from+(to-from)*e);if(p<1)requestAnimationFrame(step)})(t0)}
+function kpiPaint(instant){
+  const set=(id,key,v)=>{const el=$(id);if(instant||hideTot){kShown[key]=v;el.textContent=money(v)}else numTo(el,key,v)};
+  set('#ht','t',KT.grand);set('#km','m',KT.expenses);set('#kw','w',KT.labor);
+  $('#eye').innerHTML=hideTot?EYE_OFF:EYE_ON;$('#kc').textContent=KT.n+' expense entries'}
+async function kpiLoad(){
+  const k=$('#kpi');if(!k||!user)return;
+  if(!user.can_totals){k.classList.add('hidden');return}
+  k.classList.remove('hidden');
+  try{const [t,e]=await Promise.all([api('/totals'),api('/expenses')]);KT={expenses:t.expenses,labor:t.labor,grand:t.grand,n:e.length};kpiPaint()}catch(x){}}
+const rowBtns=(edit,del,id)=>`<button class="ab" onclick="${edit}(${id})">✎ Edit</button><button class="ab dl" onclick="${del}(${id})">🗑 Delete</button>`;
+const expCard=(x,idx,adm)=>`<div class="anim-card gl row p-4 mb-3" style="animation-delay:${Math.min(idx*35,300)}ms">
+  <div class="flex justify-between items-start gap-3"><div class="min-w-0">
+    <h4 class="font-bold text-slate-900 leading-snug break-words">${esc(x.item)}</h4>
+    <div class="flex flex-wrap gap-1.5 mt-2"><span class="pl">📅 ${x.date}</span><span class="pl am">💳 ${esc(x.method)}</span>${x.paid_to?`<span class="pl">→ ${esc(x.paid_to)}</span>`:''}</div></div>
+    <div class="amt text-lg sm:text-xl text-slate-900">${inr(x.amount)}</div></div>
+  <div class="rule mt-3 pt-2.5 flex flex-wrap justify-between items-center gap-2 text-xs text-slate-500"><span>Logged by <b class="font-semibold text-slate-700">${esc(x.by)}</b></span>
+    <div class="acts">${x.proof?`<button class="ab" onclick="openFile('/expenses/${x.id}/proof')">📎 Receipt</button>`:''}${adm?rowBtns('editExp','delExp',x.id):''}</div></div></div>`;
+function expFeed(){const el=$('#ef');if(!el)return;const adm=user.can_edit,L=HL.slice(0,12);
+  el.innerHTML=L.length?L.map((x,i)=>expCard(x,i,adm)).join(''):card('<p class="text-center text-sm text-slate-500 py-6">No expenses recorded yet.</p>')}
+async function refreshFeed(){if($('#ef')){HL=await api('/expenses');expFeed()}}
+
 function histDraw(){
+  if(!$('#q')){expFeed();return}
   const q=$('#q').value.trim().toLowerCase(),adm=user.can_edit;
   const F=HL.filter(x=>!q||[x.item,x.paid_to,x.by].some(s=>(s||'').toLowerCase().includes(q)));
-  if(user.can_totals){
-    const ET=HL.reduce((s,x)=>s+x.amount,0);
-    $('#ht').textContent=money(ET+LT);
-    $('#eye').innerHTML=hideTot
-      ?'<svg class="w-5 h-5 transition-transform hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18"/></svg>'
-      :'<svg class="w-5 h-5 transition-transform hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>';
-    $('#hb').innerHTML=`<span class="font-medium text-slate-700">Materials &amp; Expenses:</span> ${money(ET)} · <span class="font-medium text-slate-700">Labor:</span> ${money(LT)}`;
-    $('#hf').textContent=q?`${F.length} matches · subtotal: ${money(F.reduce((s,x)=>s+x.amount,0))}`:''}
-  else{
-    $('#ht').textContent='🔒 Restricted';
-    $('#hb').textContent=`${HL.length} entries registered (Grand total viewable by authorized users only)`;
-    $('#hf').textContent=q?`${F.length} matches`:''}
+  if(user.can_totals)$('#hf').textContent=q?`${F.length} matches · subtotal: ${money(F.reduce((s,x)=>s+x.amount,0))}`:'';
+  else{$('#hb').textContent=`${HL.length} entries registered (Grand total viewable by authorized users only)`;$('#hf').textContent=q?`${F.length} matches`:''}
 
-  $('#hl').innerHTML=F.length?F.map((x,idx)=>`
-    <div class="anim-card bg-white border border-slate-200/90 rounded-2xl shadow-sm p-4 sm:p-5 mb-3 transition-all duration-200 hover:shadow-md hover:border-slate-300" style="animation-delay: ${Math.min(idx*35, 300)}ms">
-      <div class="flex justify-between items-start gap-3">
-        <div>
-          <h4 class="font-bold text-base text-slate-900 leading-snug">${esc(x.item)}</h4>
-          <div class="flex flex-wrap items-center gap-2 mt-1.5 text-xs text-slate-500">
-            <span class="inline-flex items-center gap-1 font-medium bg-slate-100 text-slate-700 px-2.5 py-0.5 rounded-lg">📅 ${x.date}</span>
-            <span class="inline-flex items-center gap-1 font-medium bg-amber-50 text-amber-800 px-2.5 py-0.5 rounded-lg border border-amber-200/50">💳 ${esc(x.method)}</span>
-          </div>
-        </div>
-        <div class="text-right shrink-0">
-          <span class="text-lg font-extrabold text-slate-900 tracking-tight">${inr(x.amount)}</span>
-        </div>
-      </div>
-
-      <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap justify-between items-center text-xs text-slate-500 gap-2">
-        <div>Paid to: <span class="font-semibold text-slate-700">${esc(x.paid_to||'—')}</span> · By: <span class="text-slate-700 font-medium">${esc(x.by)}</span></div>
-        <div class="flex items-center gap-3">
-          ${x.proof?`<button class="text-amber-700 hover:text-amber-800 font-semibold inline-flex items-center gap-1 transition-transform hover:scale-105" onclick="openFile('/expenses/${x.id}/proof')">📎 Receipt</button>`:''}
-          ${adm?`<button class="text-slate-500 hover:text-amber-700 font-medium inline-flex items-center gap-1 transition-colors" onclick="editExp(${x.id})">✎ Edit</button>
-                 <button class="text-slate-400 hover:text-rose-600 font-medium inline-flex items-center gap-1 transition-colors" onclick="delExp(${x.id})">🗑 Delete</button>`:''}
-        </div>
-      </div>
-    </div>`).join(''):card('<p class="text-center text-sm text-slate-500 py-6">No matching expenses found.</p>')}
+  $('#hl').innerHTML=F.length?F.map((x,idx)=>expCard(x,idx,adm)).join(''):card('<p class="text-center text-sm text-slate-500 py-6">No matching expenses found.</p>')}
 
 async function delExp(id){
   const x=HL.find(e=>e.id==id);if(!x||!confirm(`Delete "${x.item}" (${inr(x.amount)})? This cannot be undone.`))return;
-  try{await api('/expenses/'+id,{method:'DELETE'});HL=HL.filter(e=>e.id!=id);histDraw()}catch(e){alert(e.message)}}
+  try{await api('/expenses/'+id,{method:'DELETE'});HL=HL.filter(e=>e.id!=id);histDraw();kpiLoad()}catch(e){alert(e.message)}}
 
 function editExp(id){
   const x=HL.find(e=>e.id==id),m=document.createElement('div');
@@ -593,35 +684,22 @@ function editExp(id){
   document.body.appendChild(m);
   m.querySelector('#mx').onclick=()=>m.remove();m.querySelector('#mx2').onclick=()=>m.remove();
   m.querySelector('form').onsubmit=async e=>{e.preventDefault();
-    try{Object.assign(x,await api('/expenses/'+id,{method:'PUT',json:Object.fromEntries(new FormData(e.target))}));triggerConfetti();m.remove();histDraw()}catch(err){alert(err.message)}}}
+    try{Object.assign(x,await api('/expenses/'+id,{method:'PUT',json:Object.fromEntries(new FormData(e.target))}));triggerConfetti();m.remove();histDraw();kpiLoad()}catch(err){alert(err.message)}}}
 
 let LL=[];
 function labDraw(){const adm=user.can_edit;
   $('#ll').innerHTML=LL.length?LL.map((x,idx)=>`
-    <div class="anim-card bg-white border border-slate-200/90 rounded-2xl shadow-sm p-4 sm:p-5 mb-3 transition-all duration-200 hover:shadow-md hover:border-slate-300" style="animation-delay: ${Math.min(idx*35, 300)}ms">
-      <div class="flex justify-between items-start">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="font-bold text-slate-900">${x.date}</span>
-            <span class="text-xs px-2.5 py-0.5 rounded-full ${x.count?'bg-indigo-50 text-indigo-700 font-semibold border border-indigo-100':'bg-slate-100 text-slate-600'}">
-              ${x.count?x.count+' workers present':'Wage-only entry'}
-            </span>
-          </div>
-          <p class="text-xs text-slate-500 mt-1">${esc(x.notes||'No notes')} · logged by <span class="font-medium text-slate-700">${esc(x.by)}</span></p>
-        </div>
-        <div class="text-right">
-          ${x.amount?`<span class="text-base font-extrabold text-slate-900">${inr(x.amount)}</span>`:'<span class="text-xs text-slate-400 font-medium">No wage logged</span>'}
-        </div>
-      </div>
-      ${adm?`<div class="mt-3 pt-2 border-t border-slate-100 flex justify-end gap-3 text-xs">
-        <button class="text-slate-500 hover:text-amber-700 font-medium transition-colors" onclick="editLab(${x.id})">✎ Edit</button>
-        <button class="text-slate-400 hover:text-rose-600 font-medium transition-colors" onclick="delLab(${x.id})">🗑 Delete</button>
-      </div>`:''}
+    <div class="anim-card gl row p-4 mb-3" style="animation-delay:${Math.min(idx*35,300)}ms">
+      <div class="flex justify-between items-start gap-3"><div class="min-w-0">
+        <div class="flex flex-wrap items-center gap-2"><span class="font-bold text-slate-900">${x.date}</span><span class="pl ${x.count?'ind':''}">${x.count?'👷 '+x.count+' workers present':'Wage-only entry'}</span></div>
+        <p class="text-xs text-slate-500 mt-1.5">${esc(x.notes||'No notes')} · logged by <b class="font-semibold text-slate-700">${esc(x.by)}</b></p></div>
+        <div class="amt text-base sm:text-lg ${x.amount?'text-emerald-300':'text-slate-500'}">${x.amount?inr(x.amount):'—'}</div></div>
+      ${adm?`<div class="rule mt-3 pt-2.5 flex justify-end"><div class="acts">${rowBtns('editLab','delLab',x.id)}</div></div>`:''}
     </div>`).join(''):card('<p class="text-center text-sm text-slate-500 py-6">No labor records logged yet.</p>')}
 
 async function delLab(id){
   const x=LL.find(e=>e.id==id);if(!x||!confirm(`Delete labor log for ${x.date}? This cannot be undone.`))return;
-  try{await api('/labor/'+id,{method:'DELETE'});LL=LL.filter(e=>e.id!=id);labDraw()}catch(e){alert(e.message)}}
+  try{await api('/labor/'+id,{method:'DELETE'});LL=LL.filter(e=>e.id!=id);labDraw();kpiLoad()}catch(e){alert(e.message)}}
 
 function editLab(id){
   const x=LL.find(e=>e.id==id),m=document.createElement('div');
@@ -645,28 +723,18 @@ function editLab(id){
   m.querySelector('#mx').onclick=()=>m.remove();m.querySelector('#mx2').onclick=()=>m.remove();
   m.querySelector('form').onsubmit=async e=>{e.preventDefault();
     const d=Object.fromEntries(new FormData(e.target));if(d.amount==='')delete d.amount;
-    try{Object.assign(x,await api('/labor/'+id,{method:'PUT',json:d}));triggerConfetti();m.remove();labDraw()}catch(err){alert(err.message)}}}
+    try{Object.assign(x,await api('/labor/'+id,{method:'PUT',json:d}));triggerConfetti();m.remove();labDraw();kpiLoad()}catch(err){alert(err.message)}}}
 
 let SL=[];
 function stkDraw(){const ed=user.can_edit;
   $('#sl').innerHTML=SL.length?SL.map((x,idx)=>`
-    <div class="anim-card bg-white border border-slate-200/90 rounded-2xl shadow-sm p-4 sm:p-5 mb-3 transition-all duration-200 hover:shadow-md hover:border-slate-300" style="animation-delay: ${Math.min(idx*35, 300)}ms">
-      <div class="flex justify-between items-start">
-        <div>
-          <h4 class="font-bold text-base text-slate-900">${esc(x.material)}</h4>
-          <div class="text-xs text-slate-500 mt-1">📅 ${x.date} ${x.supplier?'· Supplier: <span class="text-slate-700 font-medium">'+esc(x.supplier)+'</span>':''}</div>
-          <div class="text-xs text-slate-400 mt-0.5">Logged by ${esc(x.by)}</div>
-        </div>
-        <div class="text-right">
-          <span class="inline-block px-3 py-1 bg-amber-50 text-amber-900 font-extrabold text-sm rounded-xl border border-amber-200/60 shadow-sm">
-            ${x.qty} ${esc(x.unit)}
-          </span>
-        </div>
-      </div>
-      ${ed?`<div class="mt-3 pt-2 border-t border-slate-100 flex justify-end gap-3 text-xs">
-        <button class="text-slate-500 hover:text-amber-700 font-medium transition-colors" onclick="editStk(${x.id})">✎ Edit</button>
-        <button class="text-slate-400 hover:text-rose-600 font-medium transition-colors" onclick="delStk(${x.id})">🗑 Delete</button>
-      </div>`:''}
+    <div class="anim-card gl row p-4 mb-3" style="animation-delay:${Math.min(idx*35,300)}ms">
+      <div class="flex justify-between items-start gap-3"><div class="min-w-0">
+        <h4 class="font-bold text-slate-900 break-words">${esc(x.material)}</h4>
+        <div class="flex flex-wrap gap-1.5 mt-2"><span class="pl">📅 ${x.date}</span>${x.supplier?`<span class="pl">🏪 ${esc(x.supplier)}</span>`:''}</div>
+        <div class="text-xs text-slate-500 mt-2">Logged by <b class="font-semibold text-slate-700">${esc(x.by)}</b></div></div>
+        <span class="pl am amt !text-sm !px-3 !py-1">${x.qty} ${esc(x.unit)}</span></div>
+      ${ed?`<div class="rule mt-3 pt-2.5 flex justify-end"><div class="acts">${rowBtns('editStk','delStk',x.id)}</div></div>`:''}
     </div>`).join(''):card('<p class="text-center text-sm text-slate-500 py-6">No material stock entries recorded.</p>')}
 
 async function delStk(id){
@@ -704,114 +772,75 @@ async function setPerm(id,k,el){
   catch(e){el.checked=!el.checked;alert(e.message)}}
 
 async function render(){
-  const v=$('#view');
+  const v=$('#view');kpiLoad();
+  const lb=t=>`<label class="block text-xs font-semibold text-slate-500 mb-1">${t}</label>`;
   if(tab=='expenses'){
-    v.innerHTML=card(`
-      <h3 class="font-bold text-base text-slate-900 mb-3 flex items-center gap-2">
-        <span>Record Daily Expense</span>
-      </h3>
+    HL=await api('/expenses');
+    v.innerHTML=`<div class="grid lg:grid-cols-12 gap-5 items-start"><div class="lg:col-span-5 lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto no-scrollbar space-y-4">`
+    +card(`<h3 class="font-bold text-base text-slate-900 mb-3">Record Daily Expense</h3>
       <form id="f" class="grid grid-cols-2 gap-3">
-        <div class="col-span-2">
-          <label class="block text-xs font-semibold text-slate-500 mb-1">Item / Description</label>
-          ${field('item','e.g. 50 bags Ultratech cement, sand lorry','text','required')}
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-500 mb-1">Amount ₹</label>
-          ${field('amount','Amount in ₹','number','required step="any"')}
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-500 mb-1">Date</label>
-          <input class="i" name="date" type="date" value="${today()}" required>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-500 mb-1">Payment Method</label>
-          <select class="i" name="method"><option>Cash</option><option>UPI</option><option>Bank Transfer</option><option>Cheque</option><option>Card</option><option>Other</option></select>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-500 mb-1">Paid To (Vendor/Worker)</label>
-          ${field('paid_to','e.g. Ramesh Hardware, Mason lead')}
-        </div>
-        <div class="col-span-2">
-          <label class="block text-xs font-semibold text-slate-500 mb-1">Receipt / Bill Proof (Optional)</label>
-          <input class="i text-xs cursor-pointer file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-50 file:text-amber-700 hover:file:bg-amber-100 transition" name="proof" type="file" accept="image/*,.pdf">
-        </div>
+        <div class="col-span-2">${lb('Item / Description')}
+          <div class="flex flex-wrap gap-1.5 mb-2">${['Cement','River Sand','TMT Steel','Bricks','Electrical'].map(c=>`<button type="button" class="chipq" data-c="${c}">+ ${c}</button>`).join('')}</div>
+          ${field('item','e.g. 50 bags Ultratech cement, sand lorry','text','required')}</div>
+        <div>${lb('Amount ₹')}${field('amount','Amount in ₹','number','required step="any"')}</div>
+        <div>${lb('Date')}<input class="i" name="date" type="date" value="${today()}" required></div>
+        <div class="col-span-2">${lb('Payment Method')}<input type="hidden" name="method" id="mth" value="Cash">
+          <div class="flex flex-wrap gap-2">${['Cash','UPI','Bank Transfer','Cheque','Card'].map((m,i)=>`<button type="button" class="mp ${i?'':'on'}" data-m="${m}">${m}</button>`).join('')}</div></div>
+        <div class="col-span-2">${lb('Paid To (Vendor/Worker)')}${field('paid_to','e.g. Ramesh Hardware, Mason lead')}</div>
+        <div class="col-span-2">${lb('Receipt / Bill Proof (Optional)')}<input class="i text-xs cursor-pointer file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-amber-50 file:text-amber-700 transition" name="proof" type="file" accept="image/*,.pdf"></div>
         <button class="b col-span-2">Add Expense to Ledger</button>
       </form>`)
-    +card(`
-      <div class="flex items-center justify-between">
-        <div>
-          <h3 class="font-bold text-base text-slate-900">Bulk Ingestion &amp; Migration</h3>
-          <p class="text-xs text-slate-500">Import past records from exported WhatsApp chats (.zip/.txt) or spreadsheets</p>
-        </div>
+    +card(`<h3 class="font-bold text-base text-slate-900">Bulk Ingestion &amp; Migration</h3>
+      <p class="text-xs text-slate-500 mt-0.5">Import past records from exported WhatsApp chats (.zip/.txt) or spreadsheets</p>
+      <div class="flex flex-wrap items-center gap-2.5 mt-4 pt-3 rule">
+        <label class="b2"><span>⬆ Import CSV</span><input id="csv" type="file" accept=".csv" class="hidden"></label>
+        <label class="b2"><span>💬 Import WhatsApp (.zip / .txt)</span><input id="wafile" type="file" accept=".txt,.zip" class="hidden"></label>
+        <select id="waorder" class="i !w-auto !py-1.5 !px-2.5 !text-xs"><option value="auto">Chat dates: Auto-detect</option><option value="dmy">Dates: DD/MM/YY</option><option value="mdy">Dates: MM/DD/YY</option></select>
       </div>
-      <div class="flex flex-wrap items-center gap-3 mt-4 pt-3 border-t border-slate-100 text-sm">
-        <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 text-slate-700 hover:border-amber-500 hover:text-amber-700 hover:shadow-sm cursor-pointer font-semibold text-xs transition bg-slate-50">
-          <span>⬆ Import CSV</span><input id="csv" type="file" accept=".csv" class="hidden">
-        </label>
-        <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 text-slate-700 hover:border-amber-500 hover:text-amber-700 hover:shadow-sm cursor-pointer font-semibold text-xs transition bg-slate-50">
-          <span>💬 Import WhatsApp (.zip / .txt)</span><input id="wafile" type="file" accept=".txt,.zip" class="hidden">
-        </label>
-        <select id="waorder" class="border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs bg-white font-medium text-slate-600 outline-none focus:ring-2 focus:ring-amber-500/20">
-          <option value="auto">Chat dates: Auto-detect</option>
-          <option value="dmy">Dates: DD/MM/YY</option>
-          <option value="mdy">Dates: MM/DD/YY</option>
-        </select>
-      </div>
-      <p class="text-[11px] text-slate-400 mt-2">CSV columns: date,item,amount,method,paid_to · WhatsApp: Choose "Export Chat" (Include media to keep receipts) and drop the archive directly.</p>`)
-    +'<div id="wa"></div>';
+      <p class="text-[11px] text-slate-500 mt-2">CSV columns: date,item,amount,method,paid_to · WhatsApp: choose "Export Chat" (Include media to keep receipts) and drop the archive directly.</p>`)
+    +`<div id="wa"></div></div><div class="lg:col-span-7"><div class="flex items-center justify-between mb-3 px-1"><h3 class="font-bold text-base text-slate-900">Recent Activity</h3><button class="text-xs font-semibold text-amber-400 hover:text-amber-300" onclick="tab='history';start()">View full ledger →</button></div><div id="ef"></div></div></div>`;
+    expFeed();
+    v.querySelectorAll('.mp').forEach(b=>b.onclick=()=>{$('#mth').value=b.dataset.m;v.querySelectorAll('.mp').forEach(x=>x.classList.toggle('on',x==b))});
+    v.querySelectorAll('.chipq').forEach(b=>b.onclick=()=>{const i=v.querySelector('[name=item]'),c=i.value.trim().replace(/[,\s]+$/,'');i.value=c?c+', '+b.dataset.c:b.dataset.c;i.focus()});
     wire('#f',async f=>{await api('/expenses',{method:'POST',body:new FormData(f)})});
     $('#csv').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const fd=new FormData();fd.append('file',f);
       try{const r=await api('/expenses/import',{method:'POST',body:fd});
         triggerConfetti();
-        toast(`Imported ${r.imported} new entries, skipped ${r.duplicates} duplicates`+(r.skipped_rows.length?` · ${r.skipped_rows.length} unreadable rows (${r.skipped_rows.join(', ')})`:''))}catch(x){alert(x.message)}};
+        toast(`Imported ${r.imported} new entries, skipped ${r.duplicates} duplicates`+(r.skipped_rows.length?` · ${r.skipped_rows.length} unreadable rows (${r.skipped_rows.join(', ')})`:''));kpiLoad();refreshFeed()}catch(x){alert(x.message)}};
     $('#wafile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)waUpload(f,$('#waorder').value)};
   }
   if(tab=='history'){
-    const [e,t]=await Promise.all([api('/expenses'),user.can_totals?api('/totals'):null]);
-    HL=e;LT=t?t.labor:0;
-    v.innerHTML=card(`
-      <div class="flex items-center justify-between mb-1">
-        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Project Outlay</span>
-        ${user.can_totals?`<button id="eye" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-lg hover:bg-slate-100 transition" aria-label="Toggle total visibility"></button>`:''}
-      </div>
-      <div id="ht" class="text-3xl font-black text-slate-900 tracking-tight transition-all duration-300"></div>
-      <div id="hb" class="text-xs text-slate-500 mt-1"></div>
-      <div class="mt-4 pt-3 border-t border-slate-100">
-        <input id="q" class="i" placeholder="🔍 Search description, vendor or nickname…">
-        <div id="hf" class="text-xs font-semibold text-amber-800 mt-1.5"></div>
-      </div>`)+'<div id="hl" class="space-y-3"></div>';
+    HL=await api('/expenses');
+    v.innerHTML=card(`<div class="flex items-center justify-between gap-3 flex-wrap"><div><h3 class="font-bold text-base text-slate-900">Ledger History</h3><p id="hb" class="text-xs text-slate-500"></p></div><span class="pl am">${HL.length} entries</span></div>
+      <div class="mt-3"><input id="q" class="i" placeholder="🔍 Search description, vendor or nickname…"><div id="hf" class="text-xs font-semibold text-amber-400 mt-1.5"></div></div>`)+'<div id="hl" class="space-y-3"></div>';
     $('#q').oninput=histDraw;
-    if(user.can_totals)$('#eye').onclick=()=>{hideTot=!hideTot;localStorage.hideTotal=hideTot?'1':'0';histDraw()};
     histDraw();
   }
   if(tab=='labor'){
     LL=await api('/labor');
-    v.innerHTML=card(`
-      <h3 class="font-bold text-base text-slate-900 mb-3">Daily Labor &amp; Wage Log</h3>
+    v.innerHTML=`<div class="grid lg:grid-cols-12 gap-5 items-start"><div class="lg:col-span-5 lg:sticky lg:top-24">`
+    +card(`<h3 class="font-bold text-base text-slate-900 mb-3">Daily Labor &amp; Wage Log</h3>
       <form id="f" class="grid grid-cols-2 gap-3">
-        <div><label class="block text-xs font-semibold text-slate-500 mb-1">Date</label><input class="i" name="date" type="date" value="${today()}" required></div>
-        <div><label class="block text-xs font-semibold text-slate-500 mb-1">Worker Headcount</label>${field('count','Number of labourers','number','required min="0"')}</div>
-        <div><label class="block text-xs font-semibold text-slate-500 mb-1">Wages Paid ₹ (Optional)</label>${field('amount','Wage sum ₹','number','step="any"')}</div>
-        <div><label class="block text-xs font-semibold text-slate-500 mb-1">Work Notes</label>${field('notes','e.g. 1st floor pillar curing')}</div>
+        <div>${lb('Date')}<input class="i" name="date" type="date" value="${today()}" required></div>
+        <div>${lb('Worker Headcount')}${field('count','Number of labourers','number','required min="0"')}</div>
+        <div>${lb('Wages Paid ₹ (Optional)')}${field('amount','Wage sum ₹','number','step="any"')}</div>
+        <div>${lb('Work Notes')}${field('notes','e.g. 1st floor pillar curing')}</div>
         <button class="b col-span-2">Log Headcount &amp; Wages</button>
-      </form>`)+'<div id="ll" class="space-y-3"></div>';
+      </form>`)+`</div><div class="lg:col-span-7"><h3 class="font-bold text-base text-slate-900 mb-3 px-1">Recent Labor Logs</h3><div id="ll"></div></div></div>`;
     labDraw();
     wire('#f',f=>{const d=Object.fromEntries(new FormData(f));if(d.amount==='')delete d.amount;return api('/labor',{method:'POST',json:d})});
   }
   if(tab=='stock'){
     SL=await api('/stock');
-    v.innerHTML=card(`
-      <h3 class="font-bold text-base text-slate-900 mb-3">Material Inventory Intake</h3>
+    v.innerHTML=`<div class="grid lg:grid-cols-12 gap-5 items-start"><div class="lg:col-span-5 lg:sticky lg:top-24">`
+    +card(`<h3 class="font-bold text-base text-slate-900 mb-3">Material Inventory Intake</h3>
       <form id="f" class="grid grid-cols-2 gap-3">
-        <div class="col-span-2"><label class="block text-xs font-semibold text-slate-500 mb-1">Material Name</label>${field('material','e.g. TMT Steel 12mm, Red Bricks','text','required')}</div>
-        <div><label class="block text-xs font-semibold text-slate-500 mb-1">Date Delivered</label><input class="i" name="date" type="date" value="${today()}" required></div>
-        <div class="grid grid-cols-2 gap-2">
-          <div><label class="block text-xs font-semibold text-slate-500 mb-1">Qty</label>${field('qty','100','number','required step="any"')}</div>
-          <div><label class="block text-xs font-semibold text-slate-500 mb-1">Unit</label>${field('unit','bags/tons','text','required')}</div>
-        </div>
-        <div class="col-span-2"><label class="block text-xs font-semibold text-slate-500 mb-1">Supplier / Dealer</label>${field('supplier','e.g. Mahadev Traders')}</div>
+        <div class="col-span-2">${lb('Material Name')}${field('material','e.g. TMT Steel 12mm, Red Bricks','text','required')}</div>
+        <div>${lb('Date Delivered')}<input class="i" name="date" type="date" value="${today()}" required></div>
+        <div class="grid grid-cols-2 gap-2"><div>${lb('Qty')}${field('qty','100','number','required step="any"')}</div><div>${lb('Unit')}${field('unit','bags/tons','text','required')}</div></div>
+        <div class="col-span-2">${lb('Supplier / Dealer')}${field('supplier','e.g. Mahadev Traders')}</div>
         <button class="b col-span-2">Record Material Inward</button>
-      </form>`)+'<div id="sl" class="space-y-3"></div>';
+      </form>`)+`</div><div class="lg:col-span-7"><h3 class="font-bold text-base text-slate-900 mb-3 px-1">Recent Material Inwards</h3><div id="sl"></div></div></div>`;
     stkDraw();
     wire('#f',f=>api('/stock',{method:'POST',json:Object.fromEntries(new FormData(f))}));
   }
@@ -826,7 +855,7 @@ async function render(){
         <button class="b w-full">Securely Store Document</button>
       </form>`):'')
     +(L.length?L.map((x,idx)=>`
-      <div class="anim-card bg-white border border-slate-200/90 rounded-2xl shadow-sm p-4 sm:p-5 mb-3 transition-all duration-200 hover:shadow-md hover:border-slate-300" style="animation-delay: ${Math.min(idx*35, 300)}ms">
+      <div class="anim-card gl p-4 sm:p-5 mb-3" style="animation-delay: ${Math.min(idx*35, 300)}ms">
         <div class="flex justify-between items-center">
           <div>
             <h4 class="font-bold text-slate-900">${esc(x.title)}</h4>
@@ -852,7 +881,7 @@ async function render(){
     +t.members.map((m,idx)=>{
       const initials = (m.nickname || m.email || '?').slice(0, 2).toUpperCase();
       return `
-        <div class="anim-card bg-white border border-slate-200/90 rounded-2xl shadow-sm p-4 sm:p-5 mb-3 transition-all duration-200 hover:shadow-md hover:border-slate-300" style="animation-delay: ${Math.min(idx*35, 300)}ms">
+        <div class="anim-card gl p-4 sm:p-5 mb-3" style="animation-delay: ${Math.min(idx*35, 300)}ms">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-slate-100 to-slate-200 border border-slate-200 flex items-center justify-center font-bold text-slate-700 text-xs shrink-0 shadow-inner">
@@ -887,6 +916,7 @@ async function render(){
     wire('#f',async f=>{const r=await api('/invite',{method:'POST',json:Object.fromEntries(new FormData(f))});toast(r.added?'Linked directly! User already has an account.':'Invite stored. They will join upon registration.')});
   }
 }
+$('#eye').onclick=()=>{hideTot=!hideTot;localStorage.hideTotal=hideTot?'1':'0';kpiPaint(true);if($('#hl'))histDraw()};
 start();
 </script>
 </body>
